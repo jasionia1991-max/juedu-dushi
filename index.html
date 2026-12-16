@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="Description" content="Build your empire."/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="Distribution" content="Global"/>
+<meta name="Robots" content="noindex,nofollow,noarchive"/>
+<meta name="viewport" content="width=1024, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="apple-mobile-web-app-title" content="绝命毒师"/>
+<meta name="theme-color" content="#0d0d12"/>
+<meta name="format-detection" content="telephone=no"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+
+<title>绝命毒师 · Dr. Meth</title>
+<link rel="stylesheet" href="styles.css" type="text/css" media="screen, projection" />
+<script src="base64.js"></script>
+<style id="pwa-style">
+  html, body { touch-action: manipulation; overscroll-behavior: none; }
+  #rotateOverlay { display: none; position: fixed; inset: 0; z-index: 2147483600;
+    background: radial-gradient(circle at 50% 40%, #33204a 0%, #121016 62%, #070709 100%);
+    color: #fff; text-align: center; flex-direction: column; align-items: center; justify-content: center;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  @media (orientation: portrait) { #rotateOverlay { display: flex; } }
+  #rotateOverlay .rot-icon { font-size: 220px; line-height: 1; margin-bottom: 40px; animation: rotPhone 2.4s ease-in-out infinite; display: inline-block; }
+  #rotateOverlay .rot-title { font-size: 98px; font-weight: 800; letter-spacing: 10px; margin-bottom: 30px; }
+  #rotateOverlay .rot-sub { font-size: 46px; color: #c9b7dd; letter-spacing: 4px; }
+  @keyframes rotPhone { 0%, 18% { transform: rotate(0deg); } 55%, 100% { transform: rotate(-90deg); } }
+  #iosInstallHint { display: none; position: fixed; z-index: 2147483601; left: 50%; bottom: 10px; transform: translateX(-50%);
+    max-width: 94%; box-sizing: border-box; background: rgba(12,12,16,.94); color: #fff; border: 2px solid rgba(255,255,255,.25);
+    border-radius: 16px; padding: 10px 18px; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px;
+    white-space: normal; text-align: center;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 20px; line-height: 1.35;
+    box-shadow: 0 10px 40px rgba(0,0,0,.55); }
+  #iosInstallHint.show { display: flex; }
+  #iosInstallHint b { color: #f0b3ff; }
+  #iosInstallHintClose { flex: 0 0 auto; border: 0; border-radius: 10px; background: #7b3ca6; color: #fff; font-size: 19px; padding: 7px 16px; font-weight: 700; letter-spacing: 1px; }
+  @media (orientation: portrait) { #iosInstallHint { display: none !important; } }
+</style>
+</head>
+<body id="bdy">
+<div id="rotateOverlay" aria-hidden="true">
+  <div class="rot-icon">📱</div>
+  <div class="rot-title">请把手机横过来</div>
+  <div class="rot-sub">横屏游玩《绝命毒师》效果更好</div>
+</div>
+<div id="iosInstallHint">
+  <div class="hint-text"><b>装到手机桌面：</b>点 Safari 下方「分享」→「添加到主屏幕」</div>
+  <button id="iosInstallHintClose" type="button">知道了</button>
+</div>
+<img src="cash.png" id="cash" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="meth0.png" id="meth0" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="meth1.png" id="meth1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="meth2.png" id="meth2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="meth3.png" id="meth3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="meth4.png" id="meth4" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="methbubbles.png" id="methbubbles" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foam.png" id="foam" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="purity.png" id="purityJFkInrci" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="rank.png" id="rank" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="house.png" id="house" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="lab.png" id="lab" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="options.png" id="options" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="chemist.png" id="chemist" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="dealer.png" id="dealer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="dealergoatee.png" id="dealergoatee" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="street.png" id="street" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trailer.png" id="trailer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="redneck.png" id="redneck" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="crackhead.png" id="crackhead" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trailerpic.png" id="trailerpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="nerd.png" id="nerd" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyimage1.png" id="buyimage1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyimage2.png" id="buyimage2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyimage3.png" id="buyimage3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyimage4.png" id="buyimage4" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buymaxb.png" id="buymaxb" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buymaxbg.png" id="buymaxbg" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="sell.png" id="sellimage1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buytrailer.png" id="buytrailer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyhouse.png" id="buyhouse" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="facility.png" id="facility" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="facilitypic.png" id="facilitypic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="sun.png" id="sun" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="sunpic.png" id="sunpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="core.png" id="core" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buysun.png" id="buysun" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="sac.png" id="sac" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyblack.png" id="buyblack" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="feed.png" id="feed" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="feedg.png" id="feedg" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="black.png" id="black" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="blackpic.png" id="blackpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="hole.png" id="hole" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="halloween.png" id="halloween" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="halloweenpic.png" id="halloweenpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="zombie.png" id="zombie" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyhalloween.png" id="buyhalloween" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="lair.png" id="lair" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="lairpic.png" id="lairpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="joe2.png" id="joe2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="joe3.png" id="joe3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buylair.png" id="buylair" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="killjoe.png" id="killjoe" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="moon.png" id="moon" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="moonpic.png" id="moonpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buymoon.png" id="buymoon" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="astroman.png" id="astroman" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="cave.png" id="cave" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="cavepic.png" id="cavepic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyhideout.png" id="buyhideout" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="slave.png" id="slave" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="china.png" id="china" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="chinapic.png" id="chinapic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buychina.png" id="buychina" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="chinese.png" id="chinese" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="methstar.png" id="methstar" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="methstarpic.png" id="methstarpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buymethstar.png" id="buymethstar" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="methtrooper.png" id="methtrooper" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="island.png" id="island" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="islandpic.png" id="islandpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyisland.png" id="buyisland" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="indian.png" id="indian" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="planet.png" id="planet" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="planetpic.png" id="planetpic" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyplanet.png" id="buyplanet" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="farmer.png" id="farmer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buyfacility.png" id="buyfacility" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buydealer.png" id="buydealer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="masterdealer.png" id="masterdealer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="tabb.png" id="tabb" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="tabp.png" id="tabp" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="tabu.png" id="tabu" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="taba.png" id="taba" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="doublecloock.png" id="doublecloock" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="expansioni.png" id="expansioni" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="expansionii.png" id="expansionii" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="expansioniii.png" id="expansioniii" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="methamatics.png" id="methamatics" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="infobox.png" id="infobox" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="upgradecheck.png" id="upgradecheck" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="upgradegrey.png" id="upgradegrey" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="purifyi.png" id="purifyi" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="purifyii.png" id="purifyii" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="purifyiii.png" id="purifyiii" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="streetpic0.png" id="streetpic0" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="streetpic1.png" id="streetpic1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="streetpic2.png" id="streetpic2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="streetpic3.png" id="streetpic3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="streetpic4.png" id="streetpic4" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a1a.png" id="a1a" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a1b.png" id="a1b" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a1c.png" id="a1c" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a1d.png" id="a1d" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a1e.png" id="a1e" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a1f.png" id="a1f" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a2a.png" id="a2a" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a2b.png" id="a2b" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a2c.png" id="a2c" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a2d.png" id="a2d" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a2e.png" id="a2e" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a2f.png" id="a2f" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a3a.png" id="a3a" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a3b.png" id="a3b" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a3c.png" id="a3c" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a3d.png" id="a3d" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a3e.png" id="a3e" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a3f.png" id="a3f" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a4a.png" id="a4a" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a4b.png" id="a4b" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a4c.png" id="a4c" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a4d.png" id="a4d" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a4e.png" id="a4e" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="a4f.png" id="a4f" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="pause.png" id="pause" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="play.png" id="play" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="clicklock.png" id="clicklock" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="locka.png" id="locka" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="success.png" id="success" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="failed.png" id="failed" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="houselock.png" id="houselock" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="upgradelock.png" id="upgradelock" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="saveicon.png" id="saveicon" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="banker.png" id="banker" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="superchem.png" id="superchem" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="cop.png" id="cop" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buybanker.png" id="buybanker" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buycop.png" id="buycop" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buysuper.png" id="buysuper" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="facebook.png" id="facebook" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="refer.png" id="refer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="donate.png" id="donate" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="intro.png" id="intro" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="clickinfo.png" id="clickinfo" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote0.png" id="quote0" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote1.png" id="quote1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote2.png" id="quote2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote3.png" id="quote3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote4.png" id="quote4" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote5.png" id="quote5" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote6.png" id="quote6" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote7.png" id="quote7" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote8.png" id="quote8" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote9.png" id="quote9" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="quote10.png" id="quote10" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="goatee.png" id="goatee" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="secret.png" id="secret" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="politician.png" id="politician" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="science.png" id="science" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="superdealer.png" id="superdealer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="slavetrader.png" id="slavetrader" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="puppeteer.png" id="puppeteer" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="moneyfall.png" id="moneyfall" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="gramfall.png" id="gramfall" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="pagelock.png" id="pagelock" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="page1.png" id="page1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="page2.png" id="page2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="diplomat.png" id="diplomat" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="brave.png" id="brave" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="dark.png" id="dark" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="joe.png" id="joe" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="masterchef.png" id="masterchef" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="buychef.png" id="buychef" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="sacrifice.png" id="sacrifice" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy1.png" id="trophy1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy2.png" id="trophy2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy3.png" id="trophy3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy4.png" id="trophy4" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy5.png" id="trophy5" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy6.png" id="trophy6" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy7.png" id="trophy7" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy8.png" id="trophy8" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="trophy9.png" id="trophy9" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground0.png" id="foreground0" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground1.png" id="foreground1" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground2.png" id="foreground2" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground3.png" id="foreground3" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground4.png" id="foreground4" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground5.png" id="foreground5" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground6.png" id="foreground6" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground7.png" id="foreground7" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground8.png" id="foreground8" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground9.png" id="foreground9" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground10.png" id="foreground10" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground11.png" id="foreground11" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground12.png" id="foreground12" style="height:0px; width:0px; display:none; visibility:hidden;">
+<img src="foreground13.png" id="foreground13" style="height:0px; width:0px; display:none; visibility:hidden;">
+<div id="WRAPPER" onselectstart="return false" ondragstart="return false">
+<div id="HEADER" onselectstart="return false" ondragstart="return false"></div>
+<div id="LEFT" onselectstart="return false" ondragstart="return false">
+<div style="position:relative; width:100%; height: 15%; cursor: pointer;"><canvas id="METH" onclick="clickedredgBEeh(1);"> </canvas></div>
+<div style="position:relative; width:100%; height: 15%; cursor: pointer;"><canvas id="CASH" onclick="clickedredgBEeh(2);"> </canvas></div>
+<div style="position:relative; width:100%; height: 15%;"><canvas id="PURE" onclick="clickedredgBEeh(3);"> </canvas></div>
+<div id="INFOD" style="position:absolute; z-index:-1; top: 20%; left:4%; width:92%; height: 25%; background-color:transparent;" onmouseout="document.getElementById('INFOD').style.zIndex=-1; INFO.clearRect(0,0,infw,infh);" onclick="document.getElementById('INFOD').style.zIndex=-1; INFO.clearRect(0,0,infw,infh);" onselectstart="return false" ondragstart="return false"><canvas id="INFO"> </canvas></div>
+<div id="PEOP1" style="position:absolute; z-index:1; width:13%; left:87%; top:30%; height:15%; background-color:transparent; cursor: pointer;" onselectstart="return false" ondragstart="return false" onclick="baccept();"> </div>
+<div style="position:absolute; z-index:1; width:100%; height: 55%; top:45%;" onselectstart="return false" ondragstart="return false"><canvas id="BUY1" onselectstart="return false" ondragstart="return false"> </canvas></div>
+<div id="TABS1" style="position:absolute; z-index:2; margin-left: 0px; width:25%; top:45%; height:3%; background-color:transparent; cursor: pointer;" onclick="tab(1);" onselectstart="return false" ondragstart="return false"></div>
+<div id="TABS2" style="position:absolute; z-index:2; margin-left: 25%; width:25%; top:45%; height:3%; background-color:transparent; cursor: pointer;" onclick="tab(2);" onselectstart="return false" ondragstart="return false"></div>
+<div id="TABS3" style="position:absolute; z-index:2; margin-left: 50%; width:25%; top:45%; height:3%; background-color:transparent; cursor: pointer;" onclick="tab(3);" onselectstart="return false" ondragstart="return false"></div>
+<div id="TABS4" style="position:absolute; z-index:2; margin-left: 75%; width:25%; top:45%; height:3%; background-color:transparent; cursor: pointer;" onclick="tab(5);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA1" style="position:absolute; width:30%; top:48%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(2);" onmouseover="showinfo(1,2);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA2" style="position:absolute; width:30%; top:52%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(3);" onmouseover="showinfo(1,3);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA3" style="position:absolute; width:30%; top:56%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(4);" onmouseover="showinfo(1,4);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA4" style="position:absolute; width:30%; top:60%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(5);" onmouseover="showinfo(1,5);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA5" style="position:absolute; width:30%; top:64%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(6);" onmouseover="showinfo(1,6);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA6" style="position:absolute; width:30%; top:68%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(7);" onmouseover="showinfo(1,7);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA7" style="position:absolute; width:30%; top:72%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(8);" onmouseover="showinfo(1,8);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA8" style="position:absolute; width:30%; top:76%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(9);" onmouseover="showinfo(1,9);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA9" style="position:absolute; width:30%; top:80%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(10);" onmouseover="showinfo(1,10);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA10" style="position:absolute; width:30%; top:84%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(11);" onmouseover="showinfo(1,11);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA11" style="position:absolute; width:30%; top:88%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(12);" onmouseover="showinfo(1,12);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA12" style="position:absolute; width:30%; top:92%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(13);" onmouseover="showinfo(1,13);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA13" style="position:absolute; width:30%; top:96%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyh(14);" onmouseover="showinfo(1,14);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA14" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA15" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA16" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA17" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA18" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA19" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA20" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA21" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA22" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA23" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTA24" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB1" style="position:absolute; width:30%; top:48%; height:4%; background-color:transparent; cursor: pointer;" onclick="buypqinlBr(0);" onmouseover="showinfo(2,0);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB2" style="position:absolute; width:30%; top:52%; height:4%; background-color:transparent; cursor: pointer;" onclick="buypqinlBr(1);" onmouseover="showinfo(2,1);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB3" style="position:absolute; width:30%; top:56%; height:4%; background-color:transparent; cursor: pointer;" onclick="buypqinlBr(2);" onmouseover="showinfo(2,2);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB4" style="position:absolute; width:30%; top:60%; height:4%; background-color:transparent; cursor: pointer;" onclick="buypqinlBr(3);" onmouseover="showinfo(2,3);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB5" style="position:absolute; width:30%; top:64%; height:4%; background-color:transparent; cursor: pointer;" onclick="buypqinlBr(4);" onmouseover="showinfo(2,4);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB6" style="position:absolute; width:30%; top:68%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB7" style="position:absolute; width:30%; top:72%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB8" style="position:absolute; width:30%; top:76%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB9" style="position:absolute; width:30%; top:80%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB10" style="position:absolute; width:30%; top:84%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB11" style="position:absolute; width:30%; top:88%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB12" style="position:absolute; width:30%; top:92%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB13" style="position:absolute; width:30%; top:96%; height:4%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB14" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB15" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB16" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB17" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB18" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB19" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB20" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB21" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB22" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB23" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTB24" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC1" style="position:absolute; width:30%; top:48%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(0);" onmouseover="showinfo(3,0);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC2" style="position:absolute; width:30%; top:52%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(1);" onmouseover="showinfo(3,1);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC3" style="position:absolute; width:30%; top:56%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(2);" onmouseover="showinfo(3,2);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC4" style="position:absolute; width:30%; top:60%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(3);" onmouseover="showinfo(3,3);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC5" style="position:absolute; width:30%; top:64%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(4);" onmouseover="showinfo(3,4);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC6" style="position:absolute; width:30%; top:68%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(5);" onmouseover="showinfo(3,5);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC7" style="position:absolute; width:30%; top:72%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(6);" onmouseover="showinfo(3,6);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC8" style="position:absolute; width:30%; top:76%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(7);" onmouseover="showinfo(3,7);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC9" style="position:absolute; width:30%; top:80%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(8);" onmouseover="showinfo(3,8);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC10" style="position:absolute; width:30%; top:84%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(9);" onmouseover="showinfo(3,9);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC11" style="position:absolute; width:30%; top:88%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(10);" onmouseover="showinfo(3,10);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC12" style="position:absolute; width:30%; top:92%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(11);" onmouseover="showinfo(3,11);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC13" style="position:absolute; width:10%; top:96%; left:45%; height:4%; background-color:transparent; cursor: pointer;" onclick="tab(4);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC14" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC15" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC16" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC17" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC18" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC19" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC20" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC21" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC22" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC23" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTC24" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD1" style="position:absolute; width:16.5%; top:48%; left:0%; height:10.8%; background-color:transparent; cursor: pointer;" onclick="message(1);" onmouseover="showinfo(4,0);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD2" style="position:absolute; width:16.5%; top:48%; left:16.5%; height:10.8%; background-color:transparent; cursor: pointer;" onclick="message(2);" onmouseover="showinfo(4,1);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD3" style="position:absolute; width:16.5%; top:48%; left:33.5%; height:10.8%; background-color:transparent; cursor: pointer;" onclick="message(3);" onmouseover="showinfo(4,2);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD4" style="position:absolute; width:16.5%; top:48%; left:50%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,3);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD5" style="position:absolute; width:16.5%; top:48%; left:66.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,4);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD6" style="position:absolute; width:16.5%; top:48%; left:83.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,5);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD7" style="position:absolute; width:16.5%; top:58.8%; left:0%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,6);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD8" style="position:absolute; width:16.5%; top:58.8%; left:16.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,7);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD9" style="position:absolute; width:16.5%; top:58.8%; left:33.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,8);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD10" style="position:absolute; width:16.5%; top:58.8%; left:50%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,9);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD11" style="position:absolute; width:16.5%; top:58.8%; left:66.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,10);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD12" style="position:absolute; width:16.5%; top:58.8%; left:83.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,11);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD13" style="position:absolute; width:16.5%; top:69.6%; left:0%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,12);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD14" style="position:absolute; width:16.5%; top:69.6%; left:16.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,13);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD15" style="position:absolute; width:16.5%; top:69.6%; left:33.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,14);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD16" style="position:absolute; width:16.5%; top:69.6%; left:50%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,15);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD17" style="position:absolute; width:16.5%; top:69.6%; left:66.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,16);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD18" style="position:absolute; width:16.5%; top:69.6%; left:83.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,17);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD19" style="position:absolute; width:16.5%; top:80.4%; left:0%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,18);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD20" style="position:absolute; width:16.5%; top:80.4%; left:16.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,19);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD21" style="position:absolute; width:16.5%; top:80.4%; left:33.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,20);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD22" style="position:absolute; width:16.5%; top:80.4%; left:50%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,21);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD23" style="position:absolute; width:16.5%; top:80.4%; left:66.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,22);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTD24" style="position:absolute; width:16.5%; top:80.4%; left:83.5%; height:10.8%; background-color:transparent; cursor: pointer;" onmouseover="showinfo(4,23);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE1" style="position:absolute; width:30%; top:48%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(12);" onmouseover="showinfo(3,12);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE2" style="position:absolute; width:30%; top:52%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(13);" onmouseover="showinfo(3,13);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE3" style="position:absolute; width:30%; top:56%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(14);" onmouseover="showinfo(3,14);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE4" style="position:absolute; width:30%; top:60%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(15);" onmouseover="showinfo(3,15);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE5" style="position:absolute; width:30%; top:64%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(16);" onmouseover="showinfo(3,16);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE6" style="position:absolute; width:30%; top:68%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(17);" onmouseover="showinfo(3,17);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE7" style="position:absolute; width:30%; top:72%; height:4%; background-color:transparent; cursor: pointer;" onclick="buyu(18);" onmouseover="showinfo(3,18);" onmouseout="showinfo(0,0);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE8" style="position:absolute; width:30%; top:76%; height:4%; background-color:transparent;"></div>
+<div id="OPTE9" style="position:absolute; width:30%; top:80%; height:4%; background-color:transparent;"></div>
+<div id="OPTE10" style="position:absolute; width:30%; top:84%; height:4%; background-color:transparent;"></div>
+<div id="OPTE11" style="position:absolute; width:30%; top:88%; height:4%; background-color:transparent;"></div>
+<div id="OPTE12" style="position:absolute; width:30%; top:92%; height:4%; background-color:transparent;"></div>
+<div id="OPTE13" style="position:absolute; width:10%; top:96%; left:45%; height:4%; background-color:transparent; cursor: pointer;" onclick="tab(3);" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE14" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE15" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE16" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE17" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE18" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE19" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE20" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE21" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE22" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE23" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+<div id="OPTE24" style="position:absolute; width:0%; top:100%; height:0%; background-color:transparent;" onselectstart="return false" ondragstart="return false"></div>
+</div>
+<div id="RIGHTD">
+<div id="OPTS1" style="position:absolute; z-index:3; width:20%; margin-left:10px; top:0; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onmouseover="buttond(1,1);" onmouseout="buttond(1,0);"><div id="button" style="position: relative; top:0%; left:0; width:100%; height:100%; cursor: pointer;" onclick="pausedealers();" onmouseout="buttond(1,0);"></div></div>
+<div id="OPTS2" style="position:absolute; z-index:3; width:20%; margin-left:10px; top:20%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onmouseover="buttond(2,1);" onmouseout="buttond(2,0);"><div id="button" style="position: relative; top:60%; left:0; width:100%; height:40%; cursor: pointer;" onclick="sellDGcw(2);" onmouseout="buttond(2,0);"></div></div>
+<div id="OPTS3" style="position:absolute; z-index:3; width:20%; margin-left:10px; top:40%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onmouseover="buttond(3,1);" onmouseout="buttond(3,0);"><div id="button" style="position: relative; top:60%; left:0; width:100%; height:40%; cursor: pointer;" onclick="sellDGcw(3);" onmouseout="buttond(3,0);"></div></div>
+<div id="OPTS4" style="position:absolute; z-index:3; width:20%; margin-left:10px; top:60%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onmouseover="buttond(4,1);" onmouseout="buttond(4,0);"><div id="button" style="position: relative; top:60%; left:0; width:100%; height:40%; cursor: pointer;" onclick="sellDGcw(4);" onmouseout="buttond(4,0);"></div></div>
+<div id="OPTS5" style="position:absolute; z-index:3; width:20%; margin-left:10px; top:80%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onmouseover="buttond(5,1);" onmouseout="buttond(5,0);"><div id="button" style="position: relative; top:60%; left:0; width:100%; height:40%; cursor: pointer;" onclick="sellDGcw(5);" onmouseout="buttond(5,0);"></div></div>
+<div id="OPT1" style="position:absolute; z-index:2; width:20%; margin-left:79%; top:0; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:60%; left:0; width:100%; height:40%; cursor: pointer;" onmouseover="buttonc(1,2);" onmousedown="buytqfxdqGd(1); buttonc(1,3);" onmouseup="buttonc(1,2);" onmouseout="buttonc(1,1);"></div></div>
+<div id="OPT2" style="position:absolute; z-index:2; width:20%; margin-left:79%; top:20%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:30%; left:0; width:100%; height:30%; cursor: pointer;"onmousedown="buymax(2);"></div><div id="button" style="position: relative; top:30%; left:0; width:100%; height:40%; cursor: pointer;" onmouseover="buttonc(2,2);" onmousedown="buytqfxdqGd(2); buttonc(2,3);" onmouseup="buttonc(2,2);" onmouseout="buttonc(2,1);"></div></div>
+<div id="OPT3" style="position:absolute; z-index:2; width:20%; margin-left:79%; top:40%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:30%; left:0; width:100%; height:30%; cursor: pointer;"onmousedown="buymax(3);"></div><div id="button" style="position: relative; top:30%; left:0; width:100%; height:40%; cursor: pointer;" onmouseover="buttonc(3,2);" onmousedown="buytqfxdqGd(3); buttonc(3,3);" onmouseup="buttonc(3,2);" onmouseout="buttonc(3,1);"></div></div>
+<div id="OPT4" style="position:absolute; z-index:2; width:20%; margin-left:79%; top:60%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:30%; left:0; width:100%; height:30%; cursor: pointer;"onmousedown="buymax(4);"></div><div id="button" style="position: relative; top:30%; left:0; width:100%; height:40%; cursor: pointer;" onmouseover="buttonc(4,2);" onmousedown="buytqfxdqGd(4); buttonc(4,3);" onmouseup="buttonc(4,2);" onmouseout="buttonc(4,1);"></div></div>
+<div id="OPT5" style="position:absolute; z-index:2; width:20%; margin-left:79%; top:80%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:30%; left:0; width:100%; height:30%; cursor: pointer;"onmousedown="buymax(5);"></div><div id="button" style="position: relative; top:30%; left:0; width:100%; height:40%; cursor: pointer;" onmouseover="buttonc(5,2);" onmousedown="buytqfxdqGd(5); buttonc(5,3);" onmouseup="buttonc(5,2);" onmouseout="buttonc(5,1);"></div></div>
+<div id="OPT1b" style="position:absolute; z-index:2; width:15%; margin-left:64%; top:0; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onclick="joeunlock(0);"></div>
+<div id="OPT2b" style="position:absolute; z-index:2; width:15%; margin-left:64%; top:20%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onclick="joeunlock(1);"></div>
+<div id="OPT3b" style="position:absolute; z-index:2; width:15%; margin-left:64%; top:40%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onclick="joeunlock(2);"></div>
+<div id="OPT4b" style="position:absolute; z-index:2; width:15%; margin-left:64%; top:60%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onclick="joeunlock(3);"></div>
+<div id="OPT5b" style="position:absolute; z-index:2; width:15%; margin-left:64%; top:80%; height:20%; background-color:transparent;" onselectstart="return false" ondragstart="return false" onclick="joeunlock(4);"></div>
+<div id="SAC1" style="position:absolute; z-index:3; width:20%; margin-left:40%; top:25%; height:10%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:0%; left:0; width:100%; height:100%; cursor: pointer;" onclick="sacrificecooks(1);" onmouseover="buttone(1);" onmouseout="buttone(0);"></div></div>
+<div id="SAC2" style="position:absolute; z-index:3; width:20%; margin-left:40%; top:45%; height:10%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:0%; left:0; width:100%; height:100%; cursor: pointer;" onclick="sacrificecooks(2);" onmouseover="buttone(2);" onmouseout="buttone(0);"></div></div>
+<div id="SAC3" style="position:absolute; z-index:3; width:20%; margin-left:40%; top:65%; height:10%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:0%; left:0; width:100%; height:100%; cursor: pointer;" onclick="sacrificecooks(3);" onmouseover="buttone(3);" onmouseout="buttone(0);"></div></div>
+<div id="SAC4" style="position:absolute; z-index:3; width:20%; margin-left:40%; top:85%; height:10%; background-color:transparent;" onselectstart="return false" ondragstart="return false"><div id="button" style="position: relative; top:0%; left:0; width:100%; height:100%; cursor: pointer;" onclick="sacrificecooks(4);" onmouseover="buttone(4);" onmouseout="buttone(0);"></div></div>
+<canvas id="RIGHT">
+</canvas>
+</div>
+<div id="ACCOMPD">
+<canvas id="accompeIqrap"> </canvas>
+</div>
+</div>
+<div id="STATSD">
+<canvas id="STATS1" onclick='document.getElementById("STATSD").style.visibility="hidden"; document.getElementById("STATSD").style.zIndex=-1; lstats=0;'> </canvas>
+</div>
+<div id="NAVi">
+<a href="http://www.17yy.com" target="_blank" title="17yy首页 - 在新窗口打开" alt="Reddit - Opens in new window"></a><a href="http://www.dwz.cn/ge1qY" target="_blank" title="分享微博 - 在新窗口打开" alt="Reddit - Opens in new window"><img src="weibo.png"></a><a href="https://www.facebook.com/DoctorMeth" target="_blank" title="FB - 在新窗口打开" alt="FB - Opens in new window"><img src="fb.png"></a><a href="http://mrmine.com" target="_blank" title="MrMine - 在新窗口打开" alt="MrMine - Opens in new window"><img src="mrmine.png"></a><a href="#" onclick="exportgame();"><img src="exportb.png"></a><a href="#" onclick="importgame();"><img src="importb.png"></a><a href="#" onclick='document.getElementById("STATSD").style.visibility="visible"; document.getElementById("STATSD").style.zIndex=3; lstats=1; loadstats();'><img src="statsb.png"></a><a href="#" onclick="savegame(9);"><img src="saveb.png"></a><img src="copyright.png">
+</div>
+<div id="MESSAGED">
+<div id="MESSAGE" style="height:100%; width:100%;">
+<div id="picdialogue"><a href='#' onclick='document.getElementById("MESSAGED").style.zIndex=-1; document.getElementById("MESSAGED").style.display="none";'><img src='intro.png' style='width:100%; height:100%;'></a></div>
+</div>
+</div>
+<script type="text/javascript">var evCddIIacntEBFeJfa =0;var mult =1;var lrusImGcookedcimw =0;var fblikedDxbH =0;var alltimeevCddIIacntEBFeJfa =0;var alltimelrusImGcookedcimw =0;var minsplayedGCAJ =0;var mrate =0;var dir =" ";var clicksdoneIampqse =0;var amod =1;var amodm =1;var modu =1;var achievemod =0;var aqueu =0;var st =-1;var pupmod =0;var pupboollrusImG =0;var btimeGlgg =6;var bofferevCddIIa =0;var i =0;var i2 =0;var comboEwtnikvI =0;var comboEwtnikvIclick =0;var maxcomboEwtnikvI ="0";var fastestclicks ="0";var paused =0;var cpswHfyb =0;var loaded =0;var joemodrDwEtI =0;var joelockyhkBuydB =0;var joeplace =[0,0,0,0,0];var d =new Date();var time1970c =d.getTime();var time1970o =0;var cfed =0;var feedanim =0;var sacced =[0,0,0,0,0,0,0,0,0,0,0,0];var afk =2;var accompeIqrapswtHAm =0;var speechtime =[10,7,3,4,1];var saywhat =[2,4,0,1,0];var UNAME ="Anon";var UID ="1831291636213958002393";var UIDp ="1831291636213958002393";var version =7;var moneyf =[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]];var moneyi =0;var moneyf2 =[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]];var moneyi2 =0;var lstats =0;var upgradesxIGonzHv =[["双倍点击",50,101,0,0],["扩张领土 - 县级",20000,50,0,0],["数学运算",40000,101,0,0],["扩张领土 - 州级",500000,20,0,0],["扩张领土 - 国家级",60000000,10,0,0],["提纯 (1)",100000,75,0,0],["提纯 (2)",10000000,50,0,0],["提纯 (3)",1333333333,20,0,0],["山羊胡子",1600000,100,0,0],["秘方",32000000,75,0,0],["政客",100000000,50,0,0],["科学",300000,50,0,0],["外交官",999999999999,20,0,1],["美好新世界",7000000000000,9,0,5],["暗物质",11111111111111,11,0,15],["超级经销商",10000000000,75,0,0],["奴隶贩子",3000000000000,40,0,3],["傀儡师",40000000000000,15,0,30],["杀死怀特",999999999999999,2,0,200]];var qHJkBnqgaccompeIqrap =[["喜欢",a1a,0,"在Facebook上分享"],["福音主义",a3c,0,"邀请一个朋友来玩"],["捐助者?",a3d,0,"我喜欢你很久了"],["从者",a1b,0,"点击1000下"],["主人",a1c,0,"点击10000下"],["1337",a1d,0,"Dang you are so leet!"],["百万富翁",a1e,0,"总共赚取一百万美金?"],["亿万富翁",a1f,0,"总共赚取十亿美金?"],["万亿富翁?",a2a,0,"总共赚取一兆美金?"],["百万吨",a2b,0,"制作一百万吨冰毒"],["一天",a2c,0,"游戏时间24小时"],["再见了，地球",a2d,0,"我已经比你巨大了，微不足道的星球"],["美国冰毒工厂",a2e,0,"雇佣所有美国人"],["超级点击者",a2f,0,"你是最快的点击者"],["精确",a3a,0,"干的漂亮"],["房地产",a3b,0,"拥有每一个地点"],["来钱容易",a3e,0,"每秒收入一百万美金"],["钱如厕纸",a3f,0,"每秒收入十亿美金"],["回到最初",a4a,0,"佛祖都会为你感到骄傲"],["瓷器国制造",a4b,0,"雇佣所有瓷器国人"],["清理街道",a4c,0,"你是如此善良"],["回到街道",a4d,0,"\"我可以拿到最高的遣散费吗？\""],["王者归来",a4e,0,"我们是如此的思念你"],["溢出",a4f,0,"一切皆如泡沫"] 
+	];var housesvIyo =[[],[1,1,1,0,1000,dealer,streetpic0,street,"经销商",1000,0,1,quote0,"#000000",foreground0],[2,0,2,0,5,crackhead,trailerpic,trailer,"制毒的瘾君子",500,0.27,2,quote1,"#FFFFFF",foreground1],[3,0,3,0,10,nerd,house,lab,"化学系学生",5000,0.30,22,quote2,"#FFFFFF",foreground2],[4,0,4,0,30,chemist,facilitypic,facility,"化学家",50000,0.36,69,quote3,"#000000",foreground3],[5,0,5,0,40,indian,islandpic,island,"部落里的制毒者",50000,0.38,416,quote4,"#000000",foreground4],[6,0,6,0,45,slave,cavepic,cave,"忠诚的工作者",90000,0.40,760,quote5,"#FFFFFF",foreground5],[7,0,7,0,100,chinese,chinapic,china,"人口*500",500000,0.46,3910,quote6,"#FFFFFF",foreground6],[8,0,8,0,50,astroman,moonpic,moon,"制毒的宇航员",50000000,0.50,122800,quote7,"#FFFFFF",foreground7],[9,0,9,0,100,methtrooper,methstarpic,methstar,"冰毒伞兵",50000000000,0.60,9150000,quote8,"#FFFFFF",foreground8],[10,0,10,0,200,farmer,planetpic,planet,"水晶人农民",1,0.70,13000000,quote9,"#000000",foreground9],[11,0,11,0,1,core,sunpic,sun,"天体核心",1,0.75,5200000000,quote10,"#000000",foreground10],[12,0,12,1,1,hole,blackpic,black,"虚空",1,0,0,quote10,"#000000",foreground11],[13,0,13,1,1,joe2,lairpic,lair,"在隐秘之的沃特.怀特",1,1.00,100000000000,quote10,"#FFFFFF",foreground12],[14,0,14,0,30,zombie,halloweenpic,halloween,"无用的东西",1000000000,0.60,7150000,quote10,"#FFFFFF",foreground13]
+];var houseorder =[1];var tabactive =1;var infos =[[],[[["大商人"],["每3秒雇佣一个经销商"],["雇佣的经销商都是免费的"],[""],["他喜欢拥抱"],["需要0条成就"],[]],[["腐败警察"],["冻结经销商"],["能随时暂停经销商的销售"],[""],["他喜欢瑜伽"],["需要5条成就"],[]],[["银行家"],["将你的钱进行投资"],["每5分钟给出一份1%~10%的回报率的建议"],["选择后有30分钟的冷却"],["为这数字感到兴奋了吧"],["需要10条成就"],[]],[["超级化学家"],["解锁纯度乘子"],["增加纯度"],[""],["完美的部分，完美的冰毒"],["需要22条成就"],[]],[["厨师长"],["解锁直接满员"],["一切为了买卖毒品"],[""],[""],["需要7条成就"],[]]	
+],[[["双倍点击"],["点击生成2g冰毒"],[""],[""],["请注意单位是g"],[],[]],[["领土扩张 (1)"],["能支持4000个经销商"],["50%的几率升级成功"],[""],[""],[],[]],[["数学运算"],["增加经销商的利润"],["经销商的销售速度增加10%"],[""],[""],[],[]],[["领土扩张 (2)"],["能支持500,000个经销商"],["20%的几率升级成功"],[""],[""],[],[]],[["领土扩张 (3)"],["能支持500,000,000个经销商"],["10%的几率升级成功"],[""],[""],[],[]],[["提纯 (1)"],["提高5%的纯度"],["75%的几率升级成功"],[""],[""],[],[]],[["提纯 (2)"],["提高5%的纯度"],["50%的几率升级成功"],[""],[""],[],[]],[["提纯 (3)"],["提高5%的纯度"],["20%的几率升级成功"],[""],[""],[],[]],[["山羊胡子"],["提高交易利润"],["留胡子提高威胁别人时候的威慑力"],["经销商的销售速度增加10%"],[""],[],[]],[["秘方"],["所有饼干在烘培时添加冰毒"],["经销商的销售速度增加10%"],["75%的几率升级成功"],[""],[],[]],[["政客"],["利用政治关系"],["每711S可以利用政客出售冰毒"],["经销商的销售速度增加20%"],["50%的几率升级成功"],[],[]],[["科学"],["科学非常重要"],["点击生成的冰毒增加1%"],["以当前的冰毒生成数量为准"],["50%的几率升级成功"],[],[]],[["外交官"],["增加经销商的利润"],["经销商的销售速度增加30%"],["现在冰毒是美国最大的出口项目"],["20%的几率升级成功"],[],[]],[["美好新世界"],["现在人们都开始制作和贩卖冰毒"],["大量提高经销商的数量上限"],["9%的几率升级成功"],[""],[],[]],[["暗物质"],["宇宙是你的女人"],["提高5%的纯度"],["现在纯度可以超过100%"],["11%的几率升级成功"],[],[]],[["超级经销商"],["大商人掌握了一些系统管理的方法"],["大商人雇佣经销商的速率变为原来2倍"],["75%的几率升级成功"],[""],[],[]],[["奴隶贩子"],["你开始人口交易"],["大商人雇佣经销商的速率变为原来2倍"],["40%的几率升级成功"],[""],[],[]],[["傀儡师"],["他们都在你的操控之下"],["大商人雇佣经销商的速率变为原来2倍"],["15%的几率升级成功"],[""],[],[]],[["杀死怀特"],["你怎么能这样做"],["他是你的好朋友"],["他爱戴你"],["为了力量"],["2%的几率升级成功"],[],[]]
+],[],[[[],["纯度越高"],["每笔交易的利润越高"],[],[],[]],[["i"],[success],[179],[79],[]],[["i"],[failed],[179],[79],[]],[["没有足够的冰毒"],[],[],[],[]],[["没有足够的钱"],[],[],[],[]],[["i"],[clickinfo],[179],[79],[]],[["空间已满"],[],["卖掉一些建筑以挪出空间"],["To sell click to the left of workers"],[]]] 
+	];var htmlinj =[["INTRO","intro.png",''],["FB LIKE","facebook.png",'<iframe id="fbi" src="https://www.facebook.com/plugins/like.php?href=https://www.facebook.com/DoctorMeth" onmouseout="fblike();"></iframe><br><font size=1><font color=#FFFFFF>如果Facebook按钮没有在上面显示出来. 请确保Adblock Plus是被禁用的, 如果仍然没有解决问题，请点击 <a href="http://faq.drmeth.com" target="_blank"><font color="white">faq</font></a>.</font></font>'],["REFER","refer.png",'<input type="text" name="refer" value="http://drmeth.com/index.php?r='+UID+'" style="width:90%; vertical-align:middle; border:1px white; padding-left: 8px; font-size:20px; font-color:#FFF; background-color:transparent; font-family:NFont, Arial, serif;" readonly><br><font color=white><font size=1>*你不能邀请和你相同IP的玩家以及已经玩过的玩家来达成这条成就</font></font>'],["DONATE","donate.png",'<form target="_blank" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top"><input type="hidden" name="cmd" value="_s-xclick"><input type="hidden" name="cm" value="20eebc9dba625dddc0440593e76b2255"><input type="hidden" name="custom" value="20eebc9dba625dddc0440593e76b2255"/><input type="hidden" name="hosted_button_id" value="ZU27Q3JMVTQZU"><input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" alt="Will open in new window." title="Will open in new window."><img alt="Will open in new window." title="Will open in new window." border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"></form><br><br><font color=white><font size=1>*请在付款之后再次向贝宝确认.<br>*由于贝宝的收费，低于1.5美金可能无法完成这项成就</font></font>']
+];var pcostsoAdCfHJF =[5,5,2000,100000,1000000,30000000,100000000,2000000000,50000000000,9000000000000,45000000000000,99000000000000,250000000000000,1000000000000000,1000000000000];var peoplekbejw =[["大商人",masterdealer,500000,0,0],["腐败警察",cop,500000000,0,5],["腐败警察",banker,50000000000,0,10],["超级化学家",superchem,28000000000000,0,22],["厨师长",masterchef,1500000000,0,7]];var hm1 =10;var hm2 =86;var l =[0,1,2,3,4,5,6,7,8,9,10,10,10,10,10,10,10,10,9,8,7,6,5,4,3,2,1,0,1,2,3,3,3,3,3,4,5,6,7,7,7,7,7,8,9,10,10,10,9,8,7,6,5,4,3,2,1,0,0,0,0,0,0,0,0,1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,6,7,8,9,10,9,8,7,6,5,5,5,4,3,2,1,0,0,0,0,0,0,1,2,3,3,3,3,3,4,5,6,7,7,7,7,7,8,9,10,10,10,9,8,7,6,5,4,3,2,1,0,0,0,0,0,0,0,0,1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,6,7,8,9,10,9,8,7,6,5,5,5,4,3,2,1,0,0,0,0,0,0,1,2,3,3,3,3,3,4,5,6,7,7,7,7,7,8,9,10,10,10,9,8,7,6,5,4,3,2,1,0,0,0,0,0,0,0,0,1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,6,7,8,9,10,9,8,7,6,5,5,5,4,3,2,1,0,0,0,0,0];var buttons =[[buyimage2,0],[buyimage2,0],[buyimage2,0],[buyimage2,0],[buyimage2,0],[buyimage2,0]];var buttones =[0,0,0,0,0];var troph =[0,0,trophy1,trophy2,trophy3,trophy4,trophy5,trophy6,trophy7,trophy8,trophy9,0,0];var purityJFkInrc =.20;var grade ="F";var c3=document.getElementById("RIGHT");var RIGHT=c3.getContext("2d");c3.style.width ="100%";c3.style.height="100%";c3.width =c3.offsetWidth;c3.height =c3.offsetHeight;var w3 =c3.width;var h3 =c3.height;var mb=document.getElementById("METH");var METH=mb.getContext("2d");mb.style.width ="100%";mb.style.height="100%";mb.width =mb.offsetWidth;mb.height =mb.offsetHeight;var mbw =mb.width;var mbh =mb.height;var cb=document.getElementById("CASH");var CASH=cb.getContext("2d");cb.style.width ="100%";cb.style.height="100%";cb.width =cb.offsetWidth;cb.height =cb.offsetHeight;var cbw =cb.width;var cbh =cb.height;CASH.fillStyle="#084700";var pb=document.getElementById("PURE");var PURE=pb.getContext("2d");pb.style.width ="100%";pb.style.height="100%";pb.width =pb.offsetWidth;pb.height =pb.offsetHeight;var pbw =pb.width;var pbh =pb.height;var inf=document.getElementById("INFO");var INFO=inf.getContext("2d");inf.style.width ="100%";inf.style.height="100%";inf.width =inf.offsetWidth;inf.height =inf.offsetHeight;var infw =inf.width;var infh =inf.height;var b1=document.getElementById("BUY1");var BUY1=b1.getContext("2d");b1.style.width ="100%";b1.style.height="100%";b1.width =b1.offsetWidth;b1.height =b1.offsetHeight;var b1w =b1.width;var b1h =b1.height;var st1=document.getElementById("STATS1");var STATS1=st1.getContext("2d");st1.style.width ="100%";st1.style.height="100%";st1.width =st1.offsetWidth;st1.height =st1.offsetHeight;var stw =st1.width;var sth =st1.height;STATS1.fillStyle="#FFF";STATS1.font="21px NFont";var ac1=document.getElementById("accompeIqrap");var ACO=ac1.getContext("2d");ac1.style.width ="100%";ac1.style.height="100%";ac1.width =ac1.offsetWidth;ac1.height =ac1.offsetHeight;var ac1w =ac1.width;var ac1h =ac1.height;function INT(v){return parseInt(v);}
+function FIX(v){return v;}
+function beautifynum(n){var newnum ="";if(n >999999999999){newnum =((Math.floor(n/100000000000))/10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+" ,000,000,000,000";} else if(n >999999999){newnum =((Math.floor(n/100000000))/10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+" ,000,000";} else {newnum =n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+return newnum;}
+function message(id){document.getElementById('MESSAGED').style.zIndex=3;document.getElementById('MESSAGED').style.display="block";document.getElementById('picdialogue').innerHTML="<a href='#' onclick='document.getElementById(\"MESSAGED\").style.zIndex=-1; document.getElementById(\"MESSAGED\").style.display=\"none\";'><img src='"+htmlinj[id][1]+"' style='width:100%; height:100%;'></a><div id='htmlinj' style='position:absolute; top:45%; left:10%; width:80%; margin-left:auto; margin-right:auto; text-align: center; vertical-align:middle;'>"+htmlinj[id][2]+"</div>";}
+function loadgame(s,imp){if(imp ==1 &&(time1970c-time1970o) < 300000){alert("你导入数据过于频繁，为了防止出错，你至少得等待"+Math.ceil((300000-(time1970c-time1970o))/60000)+" 分钟");}else{if(s !=="" &&s !==null){var x=s.split("|");UID =String(x[0]);UNAME =String(x[1]);version =INT(x[2]);evCddIIacntEBFeJfa =INT(x[3]);lrusImGcookedcimw =INT(x[4]);houseorder =x[5].split(',');housesvIyo[1][3] =INT(x[6]);housesvIyo[2][1] =INT(x[7]);housesvIyo[2][3] =INT(x[8]);housesvIyo[3][1] =INT(x[9]);housesvIyo[3][3] =INT(x[10]);housesvIyo[4][1] =INT(x[11]);housesvIyo[4][3] =INT(x[12]);housesvIyo[5][1] =INT(x[13]);housesvIyo[5][3] =INT(x[14]);housesvIyo[6][1] =INT(x[15]);housesvIyo[6][3] =INT(x[16]);housesvIyo[7][1] =INT(x[17]);housesvIyo[7][3] =INT(x[18]);housesvIyo[8][1] =INT(x[19]);housesvIyo[8][3] =INT(x[20]);housesvIyo[9][1] =INT(x[21]);housesvIyo[9][3] =INT(x[22]);housesvIyo[10][1] =INT(x[23]);housesvIyo[10][3] =INT(x[24]);housesvIyo[11][1] =INT(x[25]);housesvIyo[11][3] =INT(x[26]);housesvIyo[12][1] =INT(x[27]);housesvIyo[12][3] =INT(x[28]);peoplekbejw[0][3] =INT(x[29]);peoplekbejw[1][3] =INT(x[30]);peoplekbejw[2][3] =INT(x[31]);peoplekbejw[3][3] =INT(x[32]);peoplekbejw[4][3] =INT(x[33]);upgradesxIGonzHv[0][3] =INT(x[35]);upgradesxIGonzHv[1][3] =INT(x[36]);upgradesxIGonzHv[2][3] =INT(x[37]);upgradesxIGonzHv[3][3] =INT(x[38]);upgradesxIGonzHv[4][3] =INT(x[39]);upgradesxIGonzHv[5][3] =INT(x[40]);upgradesxIGonzHv[6][3] =INT(x[41]);upgradesxIGonzHv[7][3] =INT(x[42]);upgradesxIGonzHv[8][3] =INT(x[43]);upgradesxIGonzHv[9][3] =INT(x[44]);upgradesxIGonzHv[10][3] =INT(x[45]);upgradesxIGonzHv[11][3] =INT(x[46]);upgradesxIGonzHv[12][3] =INT(x[47]);upgradesxIGonzHv[13][3] =INT(x[48]);upgradesxIGonzHv[14][3] =INT(x[49]);upgradesxIGonzHv[15][3] =INT(x[50]);upgradesxIGonzHv[16][3] =INT(x[51]);upgradesxIGonzHv[17][3] =INT(x[52]);upgradesxIGonzHv[18][3] =INT(x[53]);alltimeevCddIIacntEBFeJfa =INT(x[55]);alltimelrusImGcookedcimw =INT(x[56]);minsplayedGCAJ =INT(x[57]);fblikedDxbH =INT(x[58]);housesvIyo[1][4] =INT(x[59]);clicksdoneIampqse =INT(x[60]);qHJkBnqgaccompeIqrap[0][2] =INT(x[61]);qHJkBnqgaccompeIqrap[1][2] =INT(x[62]);qHJkBnqgaccompeIqrap[2][2] =INT(x[63]);qHJkBnqgaccompeIqrap[3][2] =INT(x[64]);qHJkBnqgaccompeIqrap[4][2] =INT(x[65]);qHJkBnqgaccompeIqrap[5][2] =INT(x[66]);qHJkBnqgaccompeIqrap[6][2] =INT(x[67]);qHJkBnqgaccompeIqrap[7][2] =INT(x[68]);qHJkBnqgaccompeIqrap[8][2] =INT(x[69]);qHJkBnqgaccompeIqrap[9][2] =INT(x[70]);qHJkBnqgaccompeIqrap[10][2] =INT(x[71]);qHJkBnqgaccompeIqrap[11][2] =INT(x[72]);qHJkBnqgaccompeIqrap[12][2] =INT(x[73]);qHJkBnqgaccompeIqrap[13][2] =INT(x[74]);qHJkBnqgaccompeIqrap[14][2] =INT(x[75]);qHJkBnqgaccompeIqrap[15][2] =INT(x[76]);qHJkBnqgaccompeIqrap[16][2] =INT(x[77]);qHJkBnqgaccompeIqrap[17][2] =INT(x[78]);qHJkBnqgaccompeIqrap[18][2] =INT(x[79]);qHJkBnqgaccompeIqrap[19][2] =INT(x[80]);qHJkBnqgaccompeIqrap[20][2] =INT(x[81]);qHJkBnqgaccompeIqrap[21][2] =INT(x[82]);qHJkBnqgaccompeIqrap[22][2] =INT(x[83]);qHJkBnqgaccompeIqrap[23][2] =INT(x[84]);housesvIyo[13][1] =INT(x[85]);housesvIyo[13][3] =INT(x[86]);housesvIyo[14][1] =INT(x[87]);housesvIyo[14][3] =INT(x[88]);if(x[108] =="0" ||x[108] ==0){} else {sacced =x[108].split(',');}
+comboEwtnikvI =INT(x[109]);cfed =INT(x[110]);time1970o =INT(x[111]);d =new Date();time1970c =d.getTime();joelockyhkBuydB =INT(x[112]);if(upgradesxIGonzHv[18][3] >0){document.getElementById('RIGHTD').style.backgroundColor="#720000";document.getElementById('bdy').style.backgroundColor="#DB4444";document.getElementById('ACCOMPD').style.backgroundColor="#DB4444";document.getElementById('WRAPPER').style.backgroundColor="#DB4444";document.getElementById('accompeIqrap').style.backgroundColor="#DB4444";}
+}
+htmlinj[2][2] ='<input type="text" name="refer" id="ref" onclick="this.focus(); this.select();" value="http://drmeth.com/index.php?r='+UID+'" style="width:100%; vertical-align:middle; border:1px solid white; padding-left: 2px; font-size:20px; color:#FFF; background-color:transparent; font-family:NFont, Arial, serif;" readonly><br><font color=white><font size=1>*你不能邀请和你相同IP的玩家以及已经玩过的玩家来达成这条成就</font></font>';loaded =1;}
+}
+function savegame(a){if(a !=9){minsplayedGCAJ++;}
+if(UID =="0"){UID =UIDp;}
+evCddIIacntEBFeJfa =Math.floor(evCddIIacntEBFeJfa);lrusImGcookedcimw =Math.floor(lrusImGcookedcimw);alltimeevCddIIacntEBFeJfa =Math.floor(alltimeevCddIIacntEBFeJfa);alltimelrusImGcookedcimw =Math.floor(alltimelrusImGcookedcimw);createCookie("save2",""+UID+"|"+UNAME+"|"+version+"|"+evCddIIacntEBFeJfa+"|"+lrusImGcookedcimw+"|"+houseorder+"|"+housesvIyo[1][3]+"|"+housesvIyo[2][1]+"|"+housesvIyo[2][3]+"|"+housesvIyo[3][1]+"|"+housesvIyo[3][3]+"|"+housesvIyo[4][1]+"|"+housesvIyo[4][3]+"|"+housesvIyo[5][1]+"|"+housesvIyo[5][3]+"|"+housesvIyo[6][1]+"|"+housesvIyo[6][3]+"|"+housesvIyo[7][1]+"|"+housesvIyo[7][3]+"|"+housesvIyo[8][1]+"|"+housesvIyo[8][3]+"|"+housesvIyo[9][1]+"|"+housesvIyo[9][3]+"|"+housesvIyo[10][1]+"|"+housesvIyo[10][3]+"|"+housesvIyo[11][1]+"|"+housesvIyo[11][3]+"|"+housesvIyo[12][1]+"|"+housesvIyo[12][3]+"|"+peoplekbejw[0][3]+"|"+peoplekbejw[1][3]+"|"+peoplekbejw[2][3]+"|"+peoplekbejw[3][3]+"|"+peoplekbejw[4][3]+"|0|"+upgradesxIGonzHv[0][3]+"|"+upgradesxIGonzHv[1][3]+"|"+upgradesxIGonzHv[2][3]+"|"+upgradesxIGonzHv[3][3]+"|"+upgradesxIGonzHv[4][3]+"|"+upgradesxIGonzHv[5][3]+"|"+upgradesxIGonzHv[6][3]+"|"+upgradesxIGonzHv[7][3]+"|"+upgradesxIGonzHv[8][3]+"|"+upgradesxIGonzHv[9][3]+"|"+upgradesxIGonzHv[10][3]+"|"+upgradesxIGonzHv[11][3]+"|"+upgradesxIGonzHv[12][3]+"|"+upgradesxIGonzHv[13][3]+"|"+upgradesxIGonzHv[14][3]+"|"+upgradesxIGonzHv[15][3]+"|"+upgradesxIGonzHv[16][3]+"|"+upgradesxIGonzHv[17][3]+"|"+upgradesxIGonzHv[18][3]+"|0|"+alltimeevCddIIacntEBFeJfa+"|"+alltimelrusImGcookedcimw+"|"+minsplayedGCAJ+"|"+fblikedDxbH+"|"+housesvIyo[1][4]+"|"+clicksdoneIampqse+"|"+qHJkBnqgaccompeIqrap[0][2]+"|"+qHJkBnqgaccompeIqrap[1][2]+"|"+qHJkBnqgaccompeIqrap[2][2]+"|"+qHJkBnqgaccompeIqrap[3][2]+"|"+qHJkBnqgaccompeIqrap[4][2]+"|"+qHJkBnqgaccompeIqrap[5][2]+"|"+qHJkBnqgaccompeIqrap[6][2]+"|"+qHJkBnqgaccompeIqrap[7][2]+"|"+qHJkBnqgaccompeIqrap[8][2]+"|"+qHJkBnqgaccompeIqrap[9][2]+"|"+qHJkBnqgaccompeIqrap[10][2]+"|"+qHJkBnqgaccompeIqrap[11][2]+"|"+qHJkBnqgaccompeIqrap[12][2]+"|"+qHJkBnqgaccompeIqrap[13][2]+"|"+qHJkBnqgaccompeIqrap[14][2]+"|"+qHJkBnqgaccompeIqrap[15][2]+"|"+qHJkBnqgaccompeIqrap[16][2]+"|"+qHJkBnqgaccompeIqrap[17][2]+"|"+qHJkBnqgaccompeIqrap[18][2]+"|"+qHJkBnqgaccompeIqrap[19][2]+"|"+qHJkBnqgaccompeIqrap[20][2]+"|"+qHJkBnqgaccompeIqrap[21][2]+"|"+qHJkBnqgaccompeIqrap[22][2]+"|"+qHJkBnqgaccompeIqrap[23][2]+"|"+housesvIyo[13][1]+"|"+housesvIyo[13][3]+"|"+housesvIyo[14][1]+"|"+housesvIyo[14][3]+"|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|"+sacced+"|"+comboEwtnikvI+"|"+cfed+"|"+time1970c+"|"+joelockyhkBuydB+"",30);savetext(20);}
+function savegamebu(){if(UID =="0"){UID =UIDp;}
+evCddIIacntEBFeJfa =Math.floor(evCddIIacntEBFeJfa);lrusImGcookedcimw =Math.floor(lrusImGcookedcimw);alltimeevCddIIacntEBFeJfa =Math.floor(alltimeevCddIIacntEBFeJfa);alltimelrusImGcookedcimw =Math.floor(alltimelrusImGcookedcimw);createCookie("savebu",""+UID+"|"+UNAME+"|"+version+"|0|0|"+houseorder+"|"+housesvIyo[1][3]+"|"+housesvIyo[2][1]+"|"+housesvIyo[2][3]+"|"+housesvIyo[3][1]+"|"+housesvIyo[3][3]+"|"+housesvIyo[4][1]+"|"+housesvIyo[4][3]+"|"+housesvIyo[5][1]+"|"+housesvIyo[5][3]+"|"+housesvIyo[6][1]+"|"+housesvIyo[6][3]+"|"+housesvIyo[7][1]+"|"+housesvIyo[7][3]+"|"+housesvIyo[8][1]+"|"+housesvIyo[8][3]+"|"+housesvIyo[9][1]+"|"+housesvIyo[9][3]+"|"+housesvIyo[10][1]+"|"+housesvIyo[10][3]+"|"+housesvIyo[11][1]+"|"+housesvIyo[11][3]+"|"+housesvIyo[12][1]+"|"+housesvIyo[12][3]+"|"+peoplekbejw[0][3]+"|"+peoplekbejw[1][3]+"|"+peoplekbejw[2][3]+"|"+peoplekbejw[3][3]+"|"+peoplekbejw[4][3]+"|0|"+upgradesxIGonzHv[0][3]+"|"+upgradesxIGonzHv[1][3]+"|"+upgradesxIGonzHv[2][3]+"|"+upgradesxIGonzHv[3][3]+"|"+upgradesxIGonzHv[4][3]+"|"+upgradesxIGonzHv[5][3]+"|"+upgradesxIGonzHv[6][3]+"|"+upgradesxIGonzHv[7][3]+"|"+upgradesxIGonzHv[8][3]+"|"+upgradesxIGonzHv[9][3]+"|"+upgradesxIGonzHv[10][3]+"|"+upgradesxIGonzHv[11][3]+"|"+upgradesxIGonzHv[12][3]+"|"+upgradesxIGonzHv[13][3]+"|"+upgradesxIGonzHv[14][3]+"|"+upgradesxIGonzHv[15][3]+"|"+upgradesxIGonzHv[16][3]+"|"+upgradesxIGonzHv[17][3]+"|"+upgradesxIGonzHv[18][3]+"|0|0|0|"+minsplayedGCAJ+"|"+fblikedDxbH+"|"+housesvIyo[1][4]+"|"+clicksdoneIampqse+"|"+qHJkBnqgaccompeIqrap[0][2]+"|"+qHJkBnqgaccompeIqrap[1][2]+"|"+qHJkBnqgaccompeIqrap[2][2]+"|"+qHJkBnqgaccompeIqrap[3][2]+"|"+qHJkBnqgaccompeIqrap[4][2]+"|"+qHJkBnqgaccompeIqrap[5][2]+"|"+qHJkBnqgaccompeIqrap[6][2]+"|"+qHJkBnqgaccompeIqrap[7][2]+"|"+qHJkBnqgaccompeIqrap[8][2]+"|"+qHJkBnqgaccompeIqrap[9][2]+"|"+qHJkBnqgaccompeIqrap[10][2]+"|"+qHJkBnqgaccompeIqrap[11][2]+"|"+qHJkBnqgaccompeIqrap[12][2]+"|"+qHJkBnqgaccompeIqrap[13][2]+"|"+qHJkBnqgaccompeIqrap[14][2]+"|"+qHJkBnqgaccompeIqrap[15][2]+"|"+qHJkBnqgaccompeIqrap[16][2]+"|"+qHJkBnqgaccompeIqrap[17][2]+"|"+qHJkBnqgaccompeIqrap[18][2]+"|"+qHJkBnqgaccompeIqrap[19][2]+"|"+qHJkBnqgaccompeIqrap[20][2]+"|"+qHJkBnqgaccompeIqrap[21][2]+"|"+qHJkBnqgaccompeIqrap[22][2]+"|"+qHJkBnqgaccompeIqrap[23][2]+"|"+housesvIyo[13][1]+"|"+housesvIyo[13][3]+"|"+housesvIyo[14][1]+"|"+housesvIyo[14][3]+"|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|"+sacced+"|"+comboEwtnikvI+"|"+cfed+"|"+time1970c+"|"+joelockyhkBuydB+"",30);savetext(20);}
+function loadgamec(){var savev =readCookie("save2").toString();if(savev !==null &&savev !==""){loadgame(savev,0);} else {UID =UIDp;}
+}
+function buttonc(x,y){if(y ==1){buttons[x][0] =buyimage2;} else if(y==2) {buttons[x][0] =buyimage1;} else {buttons[x][0] =buyimage4;}
+}
+function buttond(x,y){buttons[x][1] =y;}
+function clickedredgBEeh(x){if(x ==1){METH.clearRect(0,0,mbh,mbh);if(upgradesxIGonzHv[14][3] >0){METH.drawImage(meth4,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));METH.fillStyle="#000000";}else if(upgradesxIGonzHv[7][3] >0){METH.drawImage(meth3,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));METH.fillStyle="#FFFFFF";} else if(upgradesxIGonzHv[6][3] >0){METH.drawImage(meth2,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));METH.fillStyle="#D65800";} else if(upgradesxIGonzHv[5][3] >0){METH.drawImage(meth1,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));METH.fillStyle="#04106D";} else {METH.drawImage(meth0,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));METH.fillStyle="#4D0045";}
+METH.drawImage(methbubbles,(modu*113),0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));if(pupmod >0){METH.drawImage(foam,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));}
+for(var mfa2=0;mfa2<10;mfa2++){if(INT(moneyf2[mfa2][1]) >0){METH.drawImage(gramfall,16*(moneyf2[mfa2][1]-1),0,16,113,moneyf2[mfa2][0],0,16,113);}
+}
+moneyf2[moneyi2][0] =Math.floor(Math.random()*mbh);moneyf2[moneyi2][1] =8;if(moneyi2 >8){moneyi2 =0;} else {moneyi2++;}
+lrusImGcookedcimw+=(1+INT(upgradesxIGonzHv[0][3]))+INT(Math.ceil(((Math.round((0.02*(workers(2)+workers(3)+workers(4)+workers(5)+workers(6)+workers(7)+workers(8)+workers(9)+workers(10)+workers(11)+workers(13)+workers(14)))*100*(1+(24*pupboollrusImG))))/10)*.01*upgradesxIGonzHv[11][3]));alltimelrusImGcookedcimw+=(1+INT(upgradesxIGonzHv[0][3]))+INT(Math.ceil(((Math.round((0.02*(workers(2)+workers(3)+workers(4)+workers(5)+workers(6)+workers(7)+workers(8)+workers(9)+workers(10)+workers(11)+workers(13)+workers(14)))*100*(1+(24*pupboollrusImG))))/10)*.01*upgradesxIGonzHv[11][3]));clicksdoneIampqse++;cpswHfyb++;if(pupmod >0 &&pupboollrusImG ==0){pupboollrusImG =1;}
+} else if(x ==2){if(lrusImGcookedcimw >=1){CASH.clearRect(0,0,mbh,mbh);CASH.drawImage(cash,0,0,113,113,(mbh*.1),(mbh*.1),(mbh*.8),(mbh*.8));for(var mfa=0;mfa<10;mfa++){if(INT(moneyf[mfa][1]) >0){CASH.drawImage(moneyfall,16*(moneyf[mfa][1]-1),0,16,113,moneyf[mfa][0],0,16,113);}
+}
+moneyf[moneyi][0] =Math.floor(Math.random()*mbh);moneyf[moneyi][1] =8;if(moneyi >8){moneyi =0;} else {moneyi++;}
+evCddIIacntEBFeJfa+=Math.floor(purityJFkInrc*100);alltimeevCddIIacntEBFeJfa+=Math.floor(purityJFkInrc*100);lrusImGcookedcimw--;clicksdoneIampqse++;cpswHfyb++;}
+} else {if(comboEwtnikvIclick ==1 &&peoplekbejw[3][3] >0){comboEwtnikvI++;getpurityJFkInrc();comboEwtnikvIclick =0;}else{comboEwtnikvI =0;getpurityJFkInrc();if(peoplekbejw[3][3] ==0){showinfo(5,0);}}
+}
+}
+function buytqfxdqGd(x){if(housesvIyo[houseorder[(x-1)]][0] ==12){if(housesvIyo[1][3] >=100000000){housesvIyo[1][3]-=100000000;cfed++;if(cfed >4 &&joelockyhkBuydB ==0){joelockyhkBuydB =1;}
+feedanim =6;}
+}else{if(x <=houseorder.length &&housesvIyo[houseorder[(x-1)]][9] <=evCddIIacntEBFeJfa &&housesvIyo[houseorder[(x-1)]][3]<(housesvIyo[houseorder[(x-1)]][1]*housesvIyo[houseorder[(x-1)]][4])){evCddIIacntEBFeJfa-=housesvIyo[houseorder[(x-1)]][9];housesvIyo[houseorder[(x-1)]][3]++;}
+}
+}
+function buymax(x){if(peoplekbejw[4][3] >0 &&x >1){if(housesvIyo[houseorder[(x-1)]][0] ==12){}else{if(x <=houseorder.length &&evCddIIacntEBFeJfa >=(((housesvIyo[houseorder[(x-1)]][4]*housesvIyo[houseorder[(x-1)]][1])-housesvIyo[houseorder[(x-1)]][3])*housesvIyo[houseorder[(x-1)]][9])){evCddIIacntEBFeJfa-=(((housesvIyo[houseorder[(x-1)]][4]*housesvIyo[houseorder[(x-1)]][1])-housesvIyo[houseorder[(x-1)]][3])*housesvIyo[houseorder[(x-1)]][9]);housesvIyo[houseorder[(x-1)]][3] =(housesvIyo[houseorder[(x-1)]][4]*housesvIyo[houseorder[(x-1)]][1]);}
+}
+}
+}
+function sellDGcw(x){var ht =houseorder[(x-1)];if(housesvIyo[ht][1] >=1 &&housesvIyo[ht][0] ==ht){var costh =pcostsoAdCfHJF[ht]*housesvIyo[ht][1];var costl =housesvIyo[ht][9]*housesvIyo[ht][3];var sellamt =Math.floor((costh+costl)*.5);housesvIyo[ht][1] =0;housesvIyo[ht][3] =0;if(qHJkBnqgaccompeIqrap[21][2] ==0 &&ht ==2){achieved("21");qHJkBnqgaccompeIqrap[21][2]=1;} 
+evCddIIacntEBFeJfa+=sellamt;alltimeevCddIIacntEBFeJfa+=sellamt;houseorder.splice([x-1],1);RIGHT.clearRect(10,10+Math.floor((h3*(x-1))/5),w3,(4*(h3/5))-11);}
+}
+function workers(x){var wamt =0;if(housesvIyo[x][1] >0){wamt+=(housesvIyo[x][3]*housesvIyo[x][11]);}
+return wamt;}
+function sacrificecooks(x){if(upgradesxIGonzHv[18][3] ==1){var lives =[0,0,500,2000,9000,16000,22500,60000,35000,80000,160000];if(housesvIyo[houseorder[x]][3] >=lives[houseorder[x]] &&houseorder[x] >0 &&houseorder[x] < 11 &&x >0 &&housesvIyo[13][1] >0 &&upgradesxIGonzHv[18][3] ==1 &&sacced[houseorder[x]] ==0){housesvIyo[houseorder[x]][3]-=lives[houseorder[x]];sacced[houseorder[x]] =1;}
+}
+}
+function buttone(x){if(upgradesxIGonzHv[18][3] ==1){var lives =[0,0,500,2000,9000,16000,22500,60000,35000,80000,160000];if(x ==0){buttones =[0,0,0,0,0];} else {if(housesvIyo[houseorder[x]][3] >=lives[houseorder[x]] &&houseorder[x] >0 &&houseorder[x] < 11 &&x >0 &&housesvIyo[13][1] >0 &&upgradesxIGonzHv[18][3] ==1 &&sacced[houseorder[x]] ==0){buttones[x] =1;}
+}
+}
+}
+function getpurityJFkInrc(){var totm =0;var totmp =0;var pmult =0;for(y=1;y<houseorder.length;y++){if(housesvIyo[houseorder[y]][1] >0){totm+=(housesvIyo[houseorder[y]][3]*housesvIyo[houseorder[y]][11]);totmp+=(housesvIyo[houseorder[y]][3]*housesvIyo[houseorder[y]][11]*(housesvIyo[houseorder[y]][10]));}
+}
+mrate =totm;if(totm+totmp <=0){purityJFkInrc =.20;} else {pmult =(upgradesxIGonzHv[5][3]+upgradesxIGonzHv[6][3]+upgradesxIGonzHv[7][3]+upgradesxIGonzHv[14][3])*.05;purityJFkInrc =(((Math.floor(INT((totmp/totm)*100)))/100)+pmult+(comboEwtnikvI/100)).toFixed(2);if(purityJFkInrc >1 &&upgradesxIGonzHv[14][3] ==0){purityJFkInrc=1.00;}
+}
+if(purityJFkInrc >1.75){grade ="SSS";} else if(purityJFkInrc >1.50){grade ="SS";} else if(purityJFkInrc >1.25){grade ="S";}else if(purityJFkInrc >.99){grade ="A++";} else if(purityJFkInrc >.89){grade ="A";} else if(purityJFkInrc >.79){grade ="B";} else if(purityJFkInrc >.69){grade ="C";}else if(purityJFkInrc >.59){grade ="D";} else {grade ="F";}
+}
+function dealdElpH(){var camt =0.02*workers(1)*(1.0+(((upgradesxIGonzHv[2][3])+(upgradesxIGonzHv[10][3]*2)+(upgradesxIGonzHv[12][3]*3)+(upgradesxIGonzHv[8][3])+(upgradesxIGonzHv[9][3]))/10));var tod =0;var extrajb =1;if(housesvIyo[13][1] ==1 &&upgradesxIGonzHv[18][3] ==1){extrajb =1.5;} else {extrajb =1;}
+if(lrusImGcookedcimw >camt){tod =camt;} else {tod =lrusImGcookedcimw;}
+evCddIIacntEBFeJfa+=(tod*Math.floor(purityJFkInrc*100*extrajb));alltimeevCddIIacntEBFeJfa+=(tod*Math.floor(purityJFkInrc*100*extrajb));lrusImGcookedcimw-=tod;}
+function makejgvtCEnl(){var mamt =0.02*(workers(2)+workers(3)+workers(4)+workers(5)+workers(6)+workers(7)+workers(8)+workers(9)+workers(10)+workers(11)+workers(13)+workers(14));lrusImGcookedcimw+=mamt*(1+(5*pupboollrusImG));alltimelrusImGcookedcimw+=mamt*(1+(5*pupboollrusImG));if(peoplekbejw[1][3] >0 &&paused ==1){}else{dealdElpH();}
+}
+function buypqinlBr(x){if(peoplekbejw[x][2] < evCddIIacntEBFeJfa &&peoplekbejw[x][4] <=accompeIqrapswtHAm){if((x >0 &&peoplekbejw[x][3] < 1) ||x ==0){evCddIIacntEBFeJfa -=peoplekbejw[x][2];peoplekbejw[x][3]++;}
+if(peoplekbejw[x][3] ==1 &&x ==0){modsgGAbHdez();}
+}
+}
+function buyh(x){if((housesvIyo[12][1] ==1 &&x ==12) ||(housesvIyo[13][1] ==1 &&x ==13) ||(x ==14 &&INT(qHJkBnqgaccompeIqrap[2][2]) ==0)){}else{if(x ==12){housesvIyo[12][3] =1;}
+if(x ==13){housesvIyo[13][3] =1;}
+if(pcostsoAdCfHJF[x] < evCddIIacntEBFeJfa &&(houseorder.length < 5 ||housesvIyo[x][1] >0)){evCddIIacntEBFeJfa -=pcostsoAdCfHJF[x];if(housesvIyo[x][1] < 1){housesvIyo[x][1]=1;houseorder[houseorder.length] =x;} else {housesvIyo[x][1]++;}
+} else {if(pcostsoAdCfHJF[x] < evCddIIacntEBFeJfa &&(houseorder.length >4 &&housesvIyo[x][1] < 1)){showinfo(5,6);}
+}
+}
+}
+function buyu(x){var num =Math.floor((Math.random()*100)+1);if(x < 12 ||(x >=12 &&joelockyhkBuydB ==1)){if(upgradesxIGonzHv[x][3] ==0 &&lrusImGcookedcimw >=upgradesxIGonzHv[x][1] &&cfed >=upgradesxIGonzHv[x][4]){lrusImGcookedcimw -=upgradesxIGonzHv[x][1];if(upgradesxIGonzHv[x][2] >num){upgradesxIGonzHv[x][3]++;if(x ==1){housesvIyo[1][4] =4000;}
+if(x ==3){housesvIyo[1][4] =500000;}
+if(x ==4){housesvIyo[1][4] =500000000;}
+if(x ==13){housesvIyo[1][4] =999999999999999;}
+if(x ==18){document.getElementById('RIGHTD').style.backgroundColor="#720000";document.getElementById('bdy').style.backgroundColor="#DB4444";document.getElementById('ACCOMPD').style.backgroundColor="#DB4444";document.getElementById('WRAPPER').style.backgroundColor="#DB4444";document.getElementById('accompeIqrap').style.backgroundColor="#DB4444";}
+if(x >4 &&x < 8){getpurityJFkInrc();}
+showinfo(5,1);} else {savegame(9);showinfo(5,2);}
+}
+}
+}
+function powerupdmJmCsE(){if(pupmod < 1){pupboollrusImG =0;var randomp =(Math.random()*1000);var chance =Math.pow((Math.log(Math.ceil(1+(workers(2)+workers(3)+workers(4)+workers(5)+workers(6)+workers(7)+workers(8)+workers(9)+workers(10)+workers(11)+workers(13)+workers(14)))*2)/Math.log(10)),(1/5));if(randomp < chance){pupmod =20;}
+} else {pupmod--;}
+}
+function joeshowldAkFi(){if(qHJkBnqgaccompeIqrap[11][2] >0 &&joelockyhkBuydB < 1){if(joemodrDwEtI < 1){var randomp =(Math.random()*1000);var chance =Math.pow((Math.log(Math.ceil(4+(workers(2)+workers(3)+workers(4)+workers(5)+workers(6)+workers(7)+workers(8)+workers(9)+workers(10)+workers(11)+workers(13)+workers(14)))*2)/Math.log(10)),(1/5));if(randomp < chance){joeplace[Math.floor(Math.random()*INT(houseorder.length))] =1;joemodrDwEtI =20;}
+} else {joemodrDwEtI--;if(joemodrDwEtI ==0){joeplace[0] =0;joeplace[1] =0;joeplace[2] =0;joeplace[3] =0;joeplace[4] =0;joeplace[5] =0;}
+}
+}
+}
+function joeunlock(x){if(joeplace[x] >0 &&joemodrDwEtI >0){joelockyhkBuydB =1;joemodrDwEtI =0;joeplace[x]=0;} 
+}
+function bankerofferqHJkBnqg(){var bofferevCddIIap =0;if(btimeGlgg < 1){bofferevCddIIap =Math.floor((Math.random()*20)+1);if(bofferevCddIIap >10){bofferevCddIIa =Math.floor((Math.random()*4)+1);}else{bofferevCddIIa =bofferevCddIIap;}
+btimeGlgg =1;} else {btimeGlgg--;}
+afk--;if(peoplekbejw[2][3] < 1){bofferevCddIIa =0;}
+if(qHJkBnqgaccompeIqrap[1][2] ==0 &&afk ==0){refercheck();}
+}
+function baccept(){if(btimeGlgg < 2 &&bofferevCddIIa >0){evCddIIacntEBFeJfa*=(1+(bofferevCddIIa/100));alltimeevCddIIacntEBFeJfa+=(evCddIIacntEBFeJfa*(bofferevCddIIa/100));bofferevCddIIa =0;btimeGlgg =6;}
+}
+function achieved(a){if(a !=null &&a !=""){aqueu =a;achievemod =126;var achievemod2 =76;}
+if(achievemod >1){achievemod--;ACO.clearRect(0,0,ac1w,ac1h);if(achievemod < 76){ACO.font="20px Verdana";ACO.fillText("达成",((ac1w*0.7)+(ac1h-11))+10,((ac1h-11)/2)+5);ACO.font="14px Verdana";ACO.fillText(qHJkBnqgaccompeIqrap[aqueu][0],((ac1w*0.7)+(ac1h-11))+25,((ac1h-11)/2)+25);achievemod2 =76;}else{achievemod2 =achievemod;}
+ACO.save();ACO.translate((ac1w*0.7)+(((achievemod2-76)*ac1w)/100)/2,7);ACO.translate((ac1h-11)/2,(ac1h-11)/2);ACO.rotate(((achievemod2-76)*12)/100);ACO.drawImage(qHJkBnqgaccompeIqrap[aqueu][1],0,0,71,71,-1*((ac1h-12)/2),-1*((ac1h-12)/2),ac1h-11,ac1h-11);ACO.restore();}else{achievemod =0;ACO.clearRect(0,0,ac1w,ac1h);aqueu=0;}
+}
+function savetext(a){ACO.clearRect(0,0,ac1w,ac1h);if(a !==null &&a >0){st=a;}
+if(achievemod ==0 &&aqueu ==0 &&st >0){ACO.clearRect(0,0,ac1w,ac1h);aqueu=0;ACO.drawImage(saveicon,0,0,25,25,ac1w-141,((ac1h-11)/2)+2,14,14);ACO.fillText("Game Saved",ac1w-125,((ac1h-11)/2)+14);st--;} else {ACO.clearRect(0,0,ac1w,ac1h);}
+}
+function animate(){amod+=amodm;var add =0;var dir =(l[amod]-l[amod-1*amodm])+1;if(amod >99 ||amod < 2){amodm*=-1;}
+for(x=0;x<houseorder.length;x++){add =Math.floor((h3*x)/5);RIGHT.clearRect(10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(housesvIyo[houseorder[x]][6],10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(housesvIyo[houseorder[x]][14],682*(amod%4),0,682,138,10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.clearRect(10+Math.floor(w3/5),10+add,(3*Math.floor(w3/5))-20,Math.floor(h3/5)-10);RIGHT.drawImage(housesvIyo[houseorder[x]][7],10+Math.floor(w3/5),10+add,(3*Math.floor(w3/5))-20,Math.floor(h3/5)-10);RIGHT.clearRect((4*Math.floor(w3/5)),add,Math.floor(w3/5),45);if(upgradesxIGonzHv[18][3] ==1 &&housesvIyo[houseorder[x]][0] ==13){housesvIyo[houseorder[x]][8] ="DrMETHS EMPIRE";}
+if(housesvIyo[houseorder[x]][9] >999999999){RIGHT.fillText(housesvIyo[houseorder[x]][8]+" $"+((Math.floor(housesvIyo[houseorder[x]][9]/100000000))/10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+" ,000,000",(4*Math.floor(w3/5)),20+add);} else {RIGHT.fillText(housesvIyo[houseorder[x]][8]+" $"+housesvIyo[houseorder[x]][9].toString().replace(/\B(?=(\d{3})+(?!\d))/g,","),(4*Math.floor(w3/5)),20+add);}
+if(housesvIyo[12][1] >0 &&housesvIyo[houseorder[x]][0] ==12){if(housesvIyo[1][3] >=100000000){RIGHT.drawImage(feed,0,0,164,36,(4*Math.floor(w3/5)),add+(h3/10)+20,(w3/5)-10,(h3/20)+10);} else {RIGHT.drawImage(feedg,0,0,164,36,(4*Math.floor(w3/5)),add+(h3/10)+20,(w3/5)-10,(h3/20)+10);}
+}else{if(evCddIIacntEBFeJfa >=housesvIyo[houseorder[x]][9] &&housesvIyo[houseorder[x]][3] < (housesvIyo[houseorder[x]][4]*housesvIyo[houseorder[x]][1])){RIGHT.clearRect((4*Math.floor(w3/5)),add+(h3/10)+20,(w3/5)-10,(h3/20)+10);RIGHT.drawImage(buttons[x+1][0],0,0,164,36,(4*Math.floor(w3/5)),add+(h3/10)+20,(w3/5)-10,(h3/20)+10);} else {RIGHT.drawImage(buyimage3,0,0,164,36,(4*Math.floor(w3/5)),add+(h3/10)+20,(w3/5)-10,(h3/20)+10);}
+if(peoplekbejw[4][3] >0 &&x >0){if(evCddIIacntEBFeJfa >=(((housesvIyo[houseorder[x]][4]*housesvIyo[houseorder[x]][1])-housesvIyo[houseorder[x]][3])*housesvIyo[houseorder[x]][9]) &&housesvIyo[houseorder[x]][3] < (housesvIyo[houseorder[x]][4]*housesvIyo[houseorder[x]][1])){RIGHT.drawImage(buymaxb,0,0,164,27,(4*Math.floor(w3/5)),add+(h3/10)+20-(h3/20)+10-(h3/54),(w3/5)-10,(h3/27)+10);} else {RIGHT.drawImage(buymaxbg,0,0,164,27,(4*Math.floor(w3/5)),add+(h3/10)+20-(h3/20)+10-(h3/54),(w3/5)-10,(h3/27)+10);}
+}
+}
+if(housesvIyo[houseorder[x]][1] >-1 &&x >-1){if(buttons[x+1][1] ==1){if(housesvIyo[houseorder[x]][1] >0 &&x >0){RIGHT.drawImage(sellimage1,0,0,164,36,15,10+add+(h3/10),(w3/5)-10,(h3/20)+10);} else {if(peoplekbejw[1][3] >0){if(paused ==0){RIGHT.clearRect(10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(spic(),10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(pause,0,0,163,118,15,15,(w3/5)-15,(h3/5)-19);} else {RIGHT.clearRect(10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(spic(),10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(play,0,0,163,118,15,15,(w3/5)-15,(h3/5)-19);}
+} else {RIGHT.clearRect(10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(spic(),10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);}
+}
+}else{if(housesvIyo[houseorder[x]][1] >0 &&x >0){RIGHT.clearRect(10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(housesvIyo[houseorder[x]][6],10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(housesvIyo[houseorder[x]][14],682*(amod%4),0,682,138,10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);}else{RIGHT.clearRect(10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);RIGHT.drawImage(spic(),10,10+add,Math.floor(w3/5),Math.floor(h3/5)-10);}
+}
+}
+if(housesvIyo[houseorder[x]][0] ==7){RIGHT.fillText("目前人数 "+housesvIyo[houseorder[x]][3]*500+" / "+(housesvIyo[houseorder[x]][4]*housesvIyo[houseorder[x]][1]*500),(4*Math.floor(w3/5)),31+add);} else {if(housesvIyo[houseorder[x]][0] !==12){RIGHT.fillText("目前人数 "+beautifynum(housesvIyo[houseorder[x]][3])+" / "+beautifynum(housesvIyo[houseorder[x]][4]*housesvIyo[houseorder[x]][1]),(4*Math.floor(w3/5)),31+add);} else {RIGHT.fillText("献祭人数 "+cfed+"",(4*Math.floor(w3/5)),31+add);}
+}
+if(x ==0 &&peoplekbejw[0][3] >0){RIGHT.fillText("雇佣速率 "+beautifynum(Math.floor(((peoplekbejw[0][3] *((1+(upgradesxIGonzHv[15][3]))*(1+(upgradesxIGonzHv[16][3]))*(1+(upgradesxIGonzHv[17][3]))))/3)*10)/10)+" / SEC",(4*Math.floor(w3/5)),42+add);} else {if(x >0){RIGHT.fillText("价值 $"+beautifynum(Math.floor(((pcostsoAdCfHJF[houseorder[x]]*housesvIyo[houseorder[x]][1])+(housesvIyo[houseorder[x]][3]*housesvIyo[houseorder[x]][9]))/2))+"",(4*Math.floor(w3/5)),42+add);RIGHT.fillStyle=housesvIyo[houseorder[x]][10];RIGHT.fillStyle=housesvIyo[houseorder[x]][13];RIGHT.fillStyle="#000000";}
+}
+for(y=0;y<housesvIyo[houseorder[x]][3];y++){if(peoplekbejw[1][3] >0 &&paused ==1 &&x ==0){if(upgradesxIGonzHv[8][3] ==0){RIGHT.drawImage(housesvIyo[houseorder[x]][5],0,0,32,43,(15+Math.floor(w3/5)+((Math.round(((y+1)/12)*((3*Math.floor(w3/5))-20)))))+l[0+((y+x)*7)],add+Math.floor(h3/10)-10,32,43);} else {RIGHT.drawImage(dealergoatee,0,0,32,43,(15+Math.floor(w3/5)+((Math.round(((y+1)/12)*((3*Math.floor(w3/5))-20)))))+l[0+((y+x)*7)],add+Math.floor(h3/10)-10,32,43);}
+} else if(housesvIyo[11][3] >0 &&housesvIyo[houseorder[x]][0] ==11){RIGHT.drawImage(core,173*(amod%3),0,173,138,Math.floor(2.5*Math.floor(w3/5))-87,add+10,173,Math.floor(h3/5)-11);y =housesvIyo[houseorder[x]][3];} else if(housesvIyo[12][1] >0 &&housesvIyo[houseorder[x]][0] ==12){RIGHT.drawImage(hole,173*(amod%6),0,173,138,Math.floor(2*Math.floor(w3/5))-87,add+10,173,Math.floor(h3/5)-11);if(feedanim >0){feedanim--;RIGHT.drawImage(sac,173*(6-(Math.floor(feedanim))),0,173,138,Math.floor(2*Math.floor(w3/5))-86,add+10,173,Math.floor(h3/5)-11);}
+y =housesvIyo[houseorder[x]][3];} else if(housesvIyo[13][1] >0 &&housesvIyo[houseorder[x]][0] ==13){if(upgradesxIGonzHv[18][3] ==1){RIGHT.drawImage(joe3,192*(Math.floor(amod/10)%2),0,192,102,Math.floor(2.5*Math.floor(w3/5))-96,add+10+l[amod+((y+x)*7)],192,102);for(z=2;z<11;z++){if(sacced[z] >0){RIGHT.drawImage(troph[z],0,0,32,43,13+Math.floor(Math.floor(w3/5))+((z-2)%5)*26,add+10+l[amod+((y+z)*7)]+11+(Math.floor((z-2)/5)*34),24,33);}
+}
+}else{RIGHT.drawImage(joe2,73*(amod%3),0,73,52,Math.floor(2.5*Math.floor(w3/5))-36,add+10+l[amod+((y+x)*7)],73,52);}
+y =housesvIyo[houseorder[x]][3];} else {if(upgradesxIGonzHv[8][3] ==1 &&x ==0){RIGHT.drawImage(dealergoatee,((l[amod+((y+x)*7)]-l[amod-(1*amodm)+((y+x)*7)])+1)*32,0,32,43,(15+Math.floor(w3/5)+((Math.round(((y+1)/12)*((3*Math.floor(w3/5))-20)))))+l[amod+((y+x)*7)],add+Math.floor(h3/10)-10,32,43);} else {RIGHT.drawImage(housesvIyo[houseorder[x]][5],((l[amod+((y+x)*7)]-l[amod-(1*amodm)+((y+x)*7)])+1)*32,0,32,43,(15+Math.floor(w3/5)+((Math.round(((y+1)/12)*((3*Math.floor(w3/5))-20)))))+l[amod+((y+x)*7)],add+Math.floor(h3/10)-10,32,43);}
+}
+if(y ==9){y=housesvIyo[houseorder[x]][3];}
+if(x ==0 &&y ==0){if(peoplekbejw[0][3] >0){if(Math.floor(h3/10) >53){hm1 =add+Math.floor(h3/10)-53;hm2=86;} else {hm1 =add+10;hm2 =25+add+Math.floor(h3/10);}
+var tempd1 =0;if(((l[Math.floor(amod/7)+((9+x)*7)]-l[Math.floor(amod/7)-(1*amodm)+((9+x)*7)])+1) ==2){if(amod%10 >5){tempd1 =3;} else {tempd1 =2;}}else{tempd1 =((l[Math.floor(amod/7)+((9+x)*7)]-l[Math.floor(amod/7)-(1*amodm)+((9+x)*7)])+1);}
+RIGHT.drawImage(masterdealer,tempd1*48,0,48,86,(4*(w3/5))-60,hm1,48,hm2);}
+if(peoplekbejw[1][3] >0){if(paused ==1){if(Math.floor(h3/10) >53){hm1 =add+Math.floor(h3/10)-53;hm2=86;} else {hm1 =add+10;hm2 =25+add+Math.floor(h3/10);}
+RIGHT.drawImage(cop,(1+(Math.floor(amod/10)%2))*48,0,48,86,(1*(w3/5))+12,hm1,48,hm2);} else {if(Math.floor(h3/10) >53){hm1 =add+Math.floor(h3/10)-53;hm2=86;} else {hm1 =add+10;hm2 =25+add+Math.floor(h3/10);}
+RIGHT.drawImage(cop,0,0,48,86,(1*(w3/5))+12,hm1,48,hm2);}
+}
+}
+if(buttones[x] ==1){RIGHT.drawImage(sacrifice,0,0,314,77,Math.floor(2*Math.floor(w3/5)),(Math.floor(h3/5)*x)+Math.floor(h3/20),Math.floor(Math.floor(w3/5)),Math.floor(h3/10));}
+}
+if(x>0){RIGHT.font="20px Verdana";RIGHT.fillText(housesvIyo[houseorder[x]][1],30,31+add);RIGHT.font="10px Verdana";}
+if(saywhat[x] >0 &&housesvIyo[houseorder[x]][3] >0 &&speechtime[x] >5){RIGHT.drawImage(housesvIyo[houseorder[x]][12],saywhat[x]*232,0,232,39,(w3/5)+60,13+add,232,39);}
+if(joeplace[x] >0 &&joemodrDwEtI >0){RIGHT.drawImage(joe,0+((Math.floor(amod/3)%2)*32),0,32,43,(4*(w3/5))-60,add+Math.floor(h3/10)-43,32,43);}
+}
+if(achievemod >0){achievemod--;achieved();}
+if(st >-1 &&achievemod < 1){savetext();}
+}
+function checkachieve(){if(qHJkBnqgaccompeIqrap[0][2] ==0 &&fblikedDxbH >0){achieved("0");qHJkBnqgaccompeIqrap[0][2]=1;}
+if(qHJkBnqgaccompeIqrap[2][2] ==0){if(readCookie("donate") !=null){if(readCookie("donate").toString() =="2"){achieved("2");qHJkBnqgaccompeIqrap[2][2]=1;}}}
+if(qHJkBnqgaccompeIqrap[3][2] ==0 &&clicksdoneIampqse >1000){achieved("3");qHJkBnqgaccompeIqrap[3][2]=1;}
+if(qHJkBnqgaccompeIqrap[4][2] ==0 &&clicksdoneIampqse >10000){achieved("4");qHJkBnqgaccompeIqrap[4][2]=1;}
+if(qHJkBnqgaccompeIqrap[5][2] ==0 &&evCddIIacntEBFeJfa >1333336 &&evCddIIacntEBFeJfa < 1333338 &&paused ==1 &&peoplekbejw[1][3] >0){achieved("5");qHJkBnqgaccompeIqrap[5][2]=1;} 
+if(qHJkBnqgaccompeIqrap[6][2] ==0 &&alltimeevCddIIacntEBFeJfa >1000000){achieved("6");qHJkBnqgaccompeIqrap[6][2]=1;}
+if(qHJkBnqgaccompeIqrap[7][2] ==0 &&alltimeevCddIIacntEBFeJfa >1000000000){achieved("7");qHJkBnqgaccompeIqrap[7][2]=1;}
+if(qHJkBnqgaccompeIqrap[8][2] ==0 &&alltimeevCddIIacntEBFeJfa >1000000000000){achieved("8");qHJkBnqgaccompeIqrap[8][2]=1;}
+if(qHJkBnqgaccompeIqrap[9][2] ==0 &&alltimelrusImGcookedcimw >1000000000000){achieved("9");qHJkBnqgaccompeIqrap[9][2]=1;}
+if(qHJkBnqgaccompeIqrap[10][2] ==0 &&minsplayedGCAJ >1439){achieved("10");qHJkBnqgaccompeIqrap[10][2]=1;}
+if(qHJkBnqgaccompeIqrap[11][2] ==0 &&(housesvIyo[8][1]+housesvIyo[9][1]) >0){achieved("11");qHJkBnqgaccompeIqrap[11][2]=1;}
+if(qHJkBnqgaccompeIqrap[12][2] ==0 &&housesvIyo[1][3] >314000000){achieved("12");qHJkBnqgaccompeIqrap[12][2]=1;}
+if(qHJkBnqgaccompeIqrap[13][2] ==0 &&cpswHfyb >9){achieved("13");qHJkBnqgaccompeIqrap[13][2]=1;} 
+if(qHJkBnqgaccompeIqrap[14][2] ==0 &&comboEwtnikvI >29){achieved("14");qHJkBnqgaccompeIqrap[14][2]=1;}
+if(qHJkBnqgaccompeIqrap[15][2] ==0 &&housesvIyo[10][1] >0){achieved("15");qHJkBnqgaccompeIqrap[15][2]=1;}
+if(qHJkBnqgaccompeIqrap[16][2] ==0 &&(Math.round((0.02*workers(1)*(1.0+(((upgradesxIGonzHv[2][3])+(upgradesxIGonzHv[10][3]*2)+(upgradesxIGonzHv[8][3])+(upgradesxIGonzHv[12][3]*3)+(upgradesxIGonzHv[9][3]))/10))*Math.floor(purityJFkInrc*100))*100)/10) >1000000){achieved("16");qHJkBnqgaccompeIqrap[16][2]=1;}
+if(qHJkBnqgaccompeIqrap[17][2] ==0 &&(Math.round((0.02*workers(1)*(1.0+(((upgradesxIGonzHv[2][3])+(upgradesxIGonzHv[10][3]*2)+(upgradesxIGonzHv[8][3])+(upgradesxIGonzHv[12][3]*3)+(upgradesxIGonzHv[9][3]))/10))*Math.floor(purityJFkInrc*100))*100)/10) >1000000000){achieved("17");qHJkBnqgaccompeIqrap[17][2]=1;}
+if(qHJkBnqgaccompeIqrap[18][2] ==0 &&alltimeevCddIIacntEBFeJfa >1000000 &&houseorder.length < 2){achieved("18");qHJkBnqgaccompeIqrap[18][2]=1;}
+if(qHJkBnqgaccompeIqrap[19][2] ==0 &&housesvIyo[7][3] >1999){achieved("19");qHJkBnqgaccompeIqrap[19][2]=1;}
+if(qHJkBnqgaccompeIqrap[20][2] ==0 &&housesvIyo[2][3] >49){achieved("20");qHJkBnqgaccompeIqrap[20][2]=1;}
+if(qHJkBnqgaccompeIqrap[22][2] ==0 &&loaded >0){achieved("22");qHJkBnqgaccompeIqrap[22][2]=1;}
+if(qHJkBnqgaccompeIqrap[23][2] ==0 &&pupboollrusImG >0){achieved("23");qHJkBnqgaccompeIqrap[23][2]=1;}
+accompeIqrapswtHAm =0;cpswHfyb =0;for(var i=0;i<24;i++){accompeIqrapswtHAm+=qHJkBnqgaccompeIqrap[i][2];}
+}
+function tab(x){tabactive =x;for(y=1;y<25;y++){if(x ==1){document.getElementById('OPTA'+y).style.zIndex=2;document.getElementById('OPTB'+y).style.zIndex=-1;document.getElementById('OPTC'+y).style.zIndex=-1;document.getElementById('OPTD'+y).style.zIndex=-1;document.getElementById('OPTE'+y).style.zIndex=-1;}else if(x ==2){document.getElementById('OPTA'+y).style.zIndex=-1;document.getElementById('OPTB'+y).style.zIndex=2;document.getElementById('OPTC'+y).style.zIndex=-1;document.getElementById('OPTD'+y).style.zIndex=-1;document.getElementById('OPTE'+y).style.zIndex=-1;} else if(x ==3){document.getElementById('OPTA'+y).style.zIndex=-1;document.getElementById('OPTB'+y).style.zIndex=-1;document.getElementById('OPTC'+y).style.zIndex=2;document.getElementById('OPTD'+y).style.zIndex=-1;document.getElementById('OPTE'+y).style.zIndex=-1;} else if(x ==4){if(joelockyhkBuydB ==1){document.getElementById('OPTA'+y).style.zIndex=-1;document.getElementById('OPTB'+y).style.zIndex=-1;document.getElementById('OPTC'+y).style.zIndex=-1;document.getElementById('OPTD'+y).style.zIndex=-1;document.getElementById('OPTE'+y).style.zIndex=2;}
+} else if(x ==5){document.getElementById('OPTA'+y).style.zIndex=-1;document.getElementById('OPTB'+y).style.zIndex=-1;document.getElementById('OPTC'+y).style.zIndex=-1;document.getElementById('OPTD'+y).style.zIndex=2;document.getElementById('OPTE'+y).style.zIndex=-1;} else {}
+}
+}
+function spic(){if(INT(upgradesxIGonzHv[13][3]) >0){return streetpic4;} else if(INT(upgradesxIGonzHv[4][3]) >0){return streetpic3;} else if(INT(upgradesxIGonzHv[3][3]) >0){return streetpic2;} else if(INT(upgradesxIGonzHv[1][3]) >0){return streetpic1;} else {return streetpic0;}
+}
+function statsanim(){modu++;if(modu >3){modu =0;}
+METH.clearRect(0,0,mbw,mbh);if(upgradesxIGonzHv[14][3] >0){METH.drawImage(meth4,0,0,113,113,0,0,mbh,mbh);METH.fillStyle="#000000";} else if(upgradesxIGonzHv[7][3] >0){METH.drawImage(meth3,0,0,113,113,0,0,mbh,mbh);METH.fillStyle="#FFFFFF";} else if(upgradesxIGonzHv[6][3] >0){METH.drawImage(meth2,0,0,113,113,0,0,mbh,mbh);METH.fillStyle="#D65800";} else if(upgradesxIGonzHv[5][3] >0){METH.drawImage(meth1,0,0,113,113,0,0,mbh,mbh);METH.fillStyle="#04106D";} else {METH.drawImage(meth0,0,0,113,113,0,0,mbh,mbh);METH.fillStyle="#4D0045";}
+METH.drawImage(methbubbles,(modu*113),0,113,113,0,0,mbh,mbh);if(pupmod >0){METH.drawImage(foam,0,0,113,113,0,0,mbh,mbh);}
+if(mrate >workers(1)){dir ="\u2191";} else if(mrate < workers(1)){dir ="\u2193";}else{dir =" ";}
+METH.font="30px NFont";METH.fillText(dir+" "+Math.floor(FIX(lrusImGcookedcimw)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+"g",mbh+15,(mbh/2));METH.font="12px NFont";METH.fillText(((Math.round((0.02*(workers(2)+workers(3)+workers(4)+workers(5)+workers(6)+workers(7)+workers(8)+workers(9)+workers(10)+workers(11)+workers(13)+workers(14)))*100*(1+(24*pupboollrusImG))))/10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+"g / s",mbh+10,(mbh/2)+25);for(var mfa2=0;mfa2<10;mfa2++){if(INT(moneyf2[mfa2][1]) >0){METH.drawImage(gramfall,16*(moneyf2[mfa2][1]-1),0,16,113,moneyf2[mfa2][0],0,16,113);moneyf2[mfa2][1]--;}
+}
+CASH.clearRect(0,0,mbw,mbh);CASH.drawImage(cash,0,0,113,113,0,0,mbh,mbh);CASH.font="30px NFont";CASH.fillText("$"+(Math.floor(FIX(evCddIIacntEBFeJfa))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,","),mbh+15,(mbh/2));CASH.font="12px NFont";CASH.fillText("$"+(Math.round((0.02*workers(1)*(1.0+(((upgradesxIGonzHv[2][3])+(upgradesxIGonzHv[10][3]*2)+(upgradesxIGonzHv[8][3])+(upgradesxIGonzHv[12][3]*3)+(upgradesxIGonzHv[9][3]))/10))*Math.floor(purityJFkInrc*100))*100)/10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+" / s",mbh+10,(mbh/2)+25);for(var mfa=0;mfa<10;mfa++){if(INT(moneyf[mfa][1]) >0){CASH.drawImage(moneyfall,16*(moneyf[mfa][1]-1),0,16,113,moneyf[mfa][0],0,16,113);moneyf[mfa][1]--;}
+}
+PURE.clearRect(0,0,mbw,mbh);PURE.drawImage(purityJFkInrci,0,0,113,113,0,0,mbh,mbh);PURE.font="30px NFont";PURE.fillText((Math.round(purityJFkInrc*100))+"%",mbh+15,(mbh/2));PURE.font="11px NFont";PURE.fillText("纯度级别 "+grade,mbh+5,(mbh/2)+25);if(peoplekbejw[2][3] >0){PURE.drawImage(banker,48*bofferevCddIIa,0,48,86,mbw-((mbh/86)*48),0,(mbh/86)*48,mbh);if(btimeGlgg >0){PURE.fillText((btimeGlgg*3),mbw-((mbh/86)*48)+((mbh/86)*48)-15,10);}
+}
+if(peoplekbejw[3][3] >0){if(comboEwtnikvI < 1){PURE.drawImage(superchem,0,0,48,86,mbw-2*((mbh/86)*48),0,(mbh/86)*48,mbh);} else {PURE.drawImage(superchem,48*(1+(amod % 3)),0,48,86,mbw-2*((mbh/86)*48),0,(mbh/86)*48,mbh);}
+}
+if(peoplekbejw[4][3] >0){PURE.drawImage(masterchef,0,0,48,86,mbw-3*((mbh/86)*48),0,(mbh/86)*48,mbh);}
+if(peoplekbejw[3][3] >0){i++;PURE.fillStyle="#000";PURE.save();PURE.translate(mbh/2,mbh/2);PURE.rotate((i2-1)/4);PURE.beginPath();PURE.arc(5*mbh/16,5*mbh/16,5,0,2 *Math.PI,true);PURE.closePath();PURE.fill();PURE.restore();PURE.fillStyle="#FFF";PURE.save();PURE.translate(mbh/2,mbh/2);PURE.rotate((i2-1)/4);PURE.beginPath();PURE.arc(5*mbh/16,5*mbh/16,4,0,2 *Math.PI,true);PURE.closePath();PURE.fill();PURE.restore();PURE.fillStyle="#000";PURE.save();PURE.translate(mbh/2,mbh/2);PURE.rotate(i / 4);PURE.beginPath();PURE.arc(5*mbh/16,5*mbh/16,3,0,2 *Math.PI,true);PURE.closePath();PURE.fill();PURE.restore();if(i%25 ==0){i=0;}
+if(i%25 ==i2){i2 =Math.floor((Math.random()*24)+1);comboEwtnikvIclick =1;} else {comboEwtnikvIclick =0;}
+}
+}
+function loadstats(){STATS1.clearRect(0,0,stw,sth);STATS1.fillText("统计",Math.floor(stw/2)-30,40);STATS1.fillText("总获取现金: $"+beautifynum(Math.round(alltimeevCddIIacntEBFeJfa)),20,100);STATS1.fillText("总制毒数量: "+beautifynum(Math.round(alltimelrusImGcookedcimw))+"g",20,125);STATS1.fillText("点击次数: "+beautifynum(clicksdoneIampqse),20,150);STATS1.fillText("游戏时间: "+beautifynum(minsplayedGCAJ)+"mins",20,175);STATS1.fillText("达成成就数量: "+accompeIqrapswtHAm,20,200);STATS1.fillText("献祭人数: "+cfed,20,225);STATS1.fillText("点此关闭",Math.floor(stw/2)-40,sth-25);}
+function loadpurchases(){BUY1.clearRect(0,0,b1w,b1h);BUY1.drawImage(tabb,0,0,426,17,0,0,b1w,(((b1h/14)+.5)*1)-(b1h/50));BUY1.drawImage(buytrailer,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buyhouse,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buyfacility,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buyisland,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buyhideout,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buychina,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buymoon,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buymethstar,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buyplanet,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buysun,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buyblack,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));BUY1.drawImage(buylair,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),Math.ceil(b1w),Math.floor(b1h/14));if(INT(qHJkBnqgaccompeIqrap[2][2]) >0){BUY1.drawImage(buyhalloween,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[2] >evCddIIacntEBFeJfa){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[3] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[3] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));}BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[4] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[4] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));}BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[5] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[5] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));}BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[6] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[6] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));}BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[7] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[7] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));}BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[8] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[8] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));}BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[9] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[9] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[10] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[10] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[11] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[11] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[12] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[12] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(pcostsoAdCfHJF[13] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[13] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(qHJkBnqgaccompeIqrap[2][2] >0){if(pcostsoAdCfHJF[14] >evCddIIacntEBFeJfa){if(pcostsoAdCfHJF[14] >(alltimeevCddIIacntEBFeJfa*2)){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));}}
+}
+function loadpeoplekbejw(){BUY1.clearRect(0,0,b1w,b1h);BUY1.drawImage(tabp,0,0,426,17,0,0,b1w,(((b1h/14)+.5)*1)-(b1h/50));BUY1.drawImage(buydealer,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(buycop,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(buybanker,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(buysuper,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(buychef,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));if(peoplekbejw[0][4] >accompeIqrapswtHAm){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));} else {if(peoplekbejw[0][2] >evCddIIacntEBFeJfa){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));}}
+if(peoplekbejw[1][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));}else{if(peoplekbejw[1][4] >accompeIqrapswtHAm){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} else {if(peoplekbejw[1][2] >evCddIIacntEBFeJfa){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));}}}
+if(peoplekbejw[2][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));}else{if(peoplekbejw[2][4] >accompeIqrapswtHAm){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} else {if(peoplekbejw[2][2] >evCddIIacntEBFeJfa){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));}}}
+if(peoplekbejw[3][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));}else{if(peoplekbejw[3][4] >accompeIqrapswtHAm){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} else {if(peoplekbejw[3][2] >evCddIIacntEBFeJfa){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));}}}
+if(peoplekbejw[4][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));}else{if(peoplekbejw[4][4] >accompeIqrapswtHAm){BUY1.drawImage(houselock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} else {if(peoplekbejw[4][2] >evCddIIacntEBFeJfa){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));}}}
+}
+function loadupgradesxIGonzHv(){BUY1.clearRect(0,0,b1w,b1h);BUY1.drawImage(tabu,0,0,426,17,0,0,b1w,(((b1h/14)+.5)*1)-(b1h/50));BUY1.drawImage(doublecloock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(expansioni,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(methamatics,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(expansionii,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(expansioniii,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(purifyi,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(purifyii,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(purifyiii,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(goatee,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(secret,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(politician,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(science,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),b1w,Math.floor(b1h/14));if(joelockyhkBuydB ==1){BUY1.drawImage(page1,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));} else {BUY1.drawImage(pagelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));}
+if(upgradesxIGonzHv[0][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[0][1] >lrusImGcookedcimw){BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[1][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[1][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[1][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[2][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[2][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[2][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[3][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[3][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[3][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[4][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[4][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[4][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[5][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[5][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[5][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[6][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[6][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[6][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[7][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[7][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[7][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*8)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[8][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[8][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[8][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*9)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[9][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[9][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[9][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*10)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[10][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[10][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[10][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*11)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[11][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[11][1] >lrusImGcookedcimw){if(upgradesxIGonzHv[11][1] >(alltimelrusImGcookedcimw*2)){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*12)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+}
+function loadupgradesxIGonzHv2(){if(joelockyhkBuydB ==1){BUY1.clearRect(0,0,b1w,b1h);BUY1.drawImage(tabu,0,0,426,17,0,0,b1w,(((b1h/14)+.5)*1)-(b1h/50));BUY1.drawImage(diplomat,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(brave,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(dark,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(superdealer,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(slavetrader,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(puppeteer,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(killjoe,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));BUY1.drawImage(page2,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));if(upgradesxIGonzHv[12][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[12][1] >lrusImGcookedcimw ||upgradesxIGonzHv[12][4] >cfed){if(cfed < upgradesxIGonzHv[12][4]){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*1)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[13][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[13][1] >lrusImGcookedcimw ||upgradesxIGonzHv[13][4] >cfed){if(cfed < upgradesxIGonzHv[13][4]){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*2)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[14][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[14][1] >lrusImGcookedcimw ||upgradesxIGonzHv[14][4] >cfed){if(cfed < upgradesxIGonzHv[14][4]){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*3)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[15][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[15][1] >lrusImGcookedcimw ||upgradesxIGonzHv[15][4] >cfed){if(cfed < upgradesxIGonzHv[15][4]){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*4)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[16][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[16][1] >lrusImGcookedcimw ||upgradesxIGonzHv[16][4] >cfed){if(cfed < upgradesxIGonzHv[16][4]){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*5)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[17][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[17][1] >lrusImGcookedcimw ||upgradesxIGonzHv[17][4] >cfed){if(cfed < upgradesxIGonzHv[17][4]){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*6)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+if(upgradesxIGonzHv[18][3] >0){BUY1.drawImage(upgradecheck,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));} else if(upgradesxIGonzHv[18][1] >lrusImGcookedcimw ||upgradesxIGonzHv[18][4] >cfed){if(cfed < upgradesxIGonzHv[18][4] ||housesvIyo[14][1] < 1){BUY1.drawImage(upgradelock,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));} BUY1.drawImage(upgradegrey,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*7)-(b1h/50)),b1w,Math.floor(b1h/14));} else {}
+} else {BUY1.drawImage(page2,0,0,426,19,0,Math.ceil((((b1h/14)+.5)*13)-(b1h/50)),b1w,Math.floor(b1h/14));}
+}
+function loadaccompeIqrap(){BUY1.clearRect(0,0,b1w,b1h);BUY1.drawImage(taba,0,0,426,17,0,0,b1w,(((b1h/14)+.5)*1)-(b1h/50));if(qHJkBnqgaccompeIqrap[0][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[0][1],0,0,71,71,((b1w/6)*0),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(qHJkBnqgaccompeIqrap[0][1],0,0,71,71,((b1w/6)*0),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));BUY1.drawImage(clicklock,0,0,71,71,((b1w/6)*0),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[1][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[1][1],0,0,71,71,((b1w/6)*1),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(qHJkBnqgaccompeIqrap[1][1],0,0,71,71,((b1w/6)*1),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));BUY1.drawImage(clicklock,0,0,71,71,((b1w/6)*1),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[2][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[2][1],0,0,71,71,((b1w/6)*2),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(qHJkBnqgaccompeIqrap[2][1],0,0,71,71,((b1w/6)*2),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));BUY1.drawImage(clicklock,0,0,71,71,((b1w/6)*2),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[3][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[3][1],0,0,71,71,((b1w/6)*3),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*3),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[4][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[4][1],0,0,71,71,((b1w/6)*4),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*4),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[5][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[5][1],0,0,71,71,((b1w/6)*5),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*5),((b1w/6)*0)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[6][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[6][1],0,0,71,71,((b1w/6)*0),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*0),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[7][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[7][1],0,0,71,71,((b1w/6)*1),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*1),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[8][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[8][1],0,0,71,71,((b1w/6)*2),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*2),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[9][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[9][1],0,0,71,71,((b1w/6)*3),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*3),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[10][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[10][1],0,0,71,71,((b1w/6)*4),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*4),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[11][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[11][1],0,0,71,71,((b1w/6)*5),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*5),((b1w/6)*1)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[12][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[12][1],0,0,71,71,((b1w/6)*0),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*0),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[13][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[13][1],0,0,71,71,((b1w/6)*1),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*1),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[14][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[14][1],0,0,71,71,((b1w/6)*2),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*2),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[15][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[15][1],0,0,71,71,((b1w/6)*3),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*3),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[16][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[16][1],0,0,71,71,((b1w/6)*4),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*4),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[17][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[17][1],0,0,71,71,((b1w/6)*5),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*5),((b1w/6)*2)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[18][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[18][1],0,0,71,71,((b1w/6)*0),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*0),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[19][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[19][1],0,0,71,71,((b1w/6)*1),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*1),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[20][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[20][1],0,0,71,71,((b1w/6)*2),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*2),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[21][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[21][1],0,0,71,71,((b1w/6)*3),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*3),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[22][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[22][1],0,0,71,71,((b1w/6)*4),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*4),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+if(qHJkBnqgaccompeIqrap[23][2] >0){BUY1.drawImage(qHJkBnqgaccompeIqrap[23][1],0,0,71,71,((b1w/6)*5),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));} else {BUY1.drawImage(locka,0,0,71,71,((b1w/6)*5),((b1w/6)*3)+((b1h/14)+.5)-(b1h/50),(b1w/6),(b1w/6));}
+}
+function loadloader(){if(tabactive ==1){loadpurchases();} else if(tabactive ==2){loadpeoplekbejw();} else if(tabactive ==3){loadupgradesxIGonzHv();} else if(tabactive ==4){if(joelockyhkBuydB ==1){loadupgradesxIGonzHv2();}
+} else {loadaccompeIqrap();}
+}
+function modsgGAbHdez(){if(housesvIyo[1][3] < housesvIyo[1][4]){housesvIyo[1][3]+=(peoplekbejw[0][3] *((1+(upgradesxIGonzHv[15][3]))*(1+(upgradesxIGonzHv[16][3]))*(1+(upgradesxIGonzHv[17][3]))));if(housesvIyo[1][3] >housesvIyo[1][4]){housesvIyo[1][3] =housesvIyo[1][4];}
+}
+}
+function showinfo(t,x){INFO.clearRect(0,0,infw,infh);INFO.drawImage(infobox,0,0,189,54,0,0,infw,infh);document.getElementById("INFOD").style.zIndex=1;if(t ==1){if(pcostsoAdCfHJF[x] >(alltimeevCddIIacntEBFeJfa*2) &&x >2){INFO.fillText("\u2022"+"未解锁",12,12);INFO.fillText("\u2022"+"赚取更多美金去解锁",12,36);}else{INFO.fillText("\u2022"+"最大支持 "+housesvIyo[x][4]+" 个 "+housesvIyo[x][8],12,12);INFO.fillText("\u2022"+""+housesvIyo[x][8]+"总制毒速率为"+beautifynum((housesvIyo[x][11]*20)/100)+"g/秒",12,24);INFO.fillText("\u2022"+""+housesvIyo[x][8]+"雇佣花费为 $"+beautifynum(housesvIyo[x][9])+"",12,36);INFO.fillText("\u2022"+"建造所需 $"+beautifynum(pcostsoAdCfHJF[x])+"",13,48);}
+} else if(t ==2){if((peoplekbejw[x][4] >accompeIqrapswtHAm ||peoplekbejw[x][2] >evCddIIacntEBFeJfa) &&x >0){INFO.fillText("\u2022"+"未解锁",12,12);INFO.fillText("\u2022"+"需要达成 "+peoplekbejw[x][4]+" 条成就",12,36);} else {for(y=1;y<8;y++){if(infos[1][x][(y-1)] !=null &&infos[1][x][(y-1)] !=""){INFO.fillText("\u2022"+infos[1][x][(y-1)],12,(12*y));}
+}
+}
+} else if(t ==3){if(upgradesxIGonzHv[x][1] >(alltimelrusImGcookedcimw*2) &&x >0){INFO.fillText("\u2022"+"未解锁",2,12);if(x < 12){INFO.fillText("\u2022"+"获得更多g毒品去解锁",2,36);} else {INFO.fillText("\u2022"+"获得更多g毒品去解锁",2,36);INFO.fillText("\u2022"+"或者解雇更多工人",2,48);}}else{for(y=1;y<8;y++){if(infos[2][x][(y-1)] !=null &&infos[2][x][(y-1)] !=""){INFO.fillText("\u2022"+infos[2][x][(y-1)],12,(12*y));}
+}
+}
+} else if(t==4){if(qHJkBnqgaccompeIqrap[x][2] >0){INFO.fillText("\u2022"+qHJkBnqgaccompeIqrap[x][0],12,12);INFO.fillText("\u2022"+qHJkBnqgaccompeIqrap[x][3],12,36);} else {if(x < 3){INFO.drawImage(clickinfo,0,0,179,79,0,0,infw,infh);}else {INFO.clearRect(0,0,infw,infh);document.getElementById("INFOD").style.zIndex=-1;}
+}
+} else if(t==5){if(infos[4][x][0] !="i"){INFO.fillText(infos[4][x][0],12,12);INFO.fillText(infos[4][x][1],12,24);INFO.fillText(infos[4][x][2],12,36);} else {INFO.drawImage(infos[4][x][1][0],0,0,infos[4][x][2],infos[4][x][3],0,0,infw,infh);}
+} else {INFO.clearRect(0,0,infw,infh);document.getElementById("INFOD").style.zIndex=-1;}
+}
+function refercheck(){var xmlhttp;if (window.XMLHttpRequest)
+{xmlhttp=new XMLHttpRequest();}
+else
+{xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");}
+xmlhttp.onreadystatechange=function()
+{if (xmlhttp.readyState==4 &&xmlhttp.status==200)
+{if(INT(xmlhttp.responseText) >0){qHJkBnqgaccompeIqrap[1][2] =1;achieved("1");} 
+	}
+}
+xmlhttp.open("GET","refer.php?d="+UID+"&p=18312916362",true);xmlhttp.send();}
+function saveref(){var xmlhttp;if (window.XMLHttpRequest)
+{xmlhttp=new XMLHttpRequest();}
+else
+{xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");}
+xmlhttp.onreadystatechange=function()
+{}
+xmlhttp.open("GET","referd.php?d=&p=18312916362",true);xmlhttp.send();}
+function createCookie(name,value,days) {if (days) {var date =new Date();date.setTime(date.getTime()+(days*24*60*60*1000));var expires ="; expires="+date.toGMTString();}
+else var expires ="";document.cookie =name+"="+value+expires+"; path=/";}
+function readCookie(name) {var nameEQ =name + "=";var ca =document.cookie.split(';');for(var i=0;i < ca.length;i++) {var c =ca[i];while (c.charAt(0)==' ') c =c.substring(1,c.length);if (c.indexOf(nameEQ) ==0) return c.substring(nameEQ.length,c.length);}
+return null;}
+function fblike(){if(fblikedDxbH < 1){evCddIIacntEBFeJfa+=50000;fblikedDxbH =1;}
+}
+function pausedealers(){if(peoplekbejw[1][3] >0){if(paused ==0){paused =1;} else {paused =0;}
+}
+}
+function whatsay(){for(x=0;x<5;x++){if(speechtime[x] >0){speechtime[x]--;} else {speechtime[x] =12;saywhat[x] =Math.floor(Math.random()*10);}
+}
+}
+function utf8_to_b64(str ) {try{return Base64.encode(unescape(encodeURIComponent(str )));}
+catch(err)
+{return '';}
+}
+function b64_to_utf8(str ) {try{return decodeURIComponent(escape(Base64.decode(str )));}
+catch(err)
+{return '';}
+}
+function exportgame(){d =new Date();time1970c =d.getTime();prompt('复制这文本并保存到安全的地方!请确保自己复制完整',utf8_to_b64(""+UID+"|"+UNAME+"|"+version+"|"+evCddIIacntEBFeJfa+"|"+lrusImGcookedcimw+"|"+houseorder+"|"+housesvIyo[1][3]+"|"+housesvIyo[2][1]+"|"+housesvIyo[2][3]+"|"+housesvIyo[3][1]+"|"+housesvIyo[3][3]+"|"+housesvIyo[4][1]+"|"+housesvIyo[4][3]+"|"+housesvIyo[5][1]+"|"+housesvIyo[5][3]+"|"+housesvIyo[6][1]+"|"+housesvIyo[6][3]+"|"+housesvIyo[7][1]+"|"+housesvIyo[7][3]+"|"+housesvIyo[8][1]+"|"+housesvIyo[8][3]+"|"+housesvIyo[9][1]+"|"+housesvIyo[9][3]+"|"+housesvIyo[10][1]+"|"+housesvIyo[10][3]+"|"+housesvIyo[11][1]+"|"+housesvIyo[11][3]+"|"+housesvIyo[12][1]+"|"+housesvIyo[12][3]+"|"+peoplekbejw[0][3]+"|"+peoplekbejw[1][3]+"|"+peoplekbejw[2][3]+"|"+peoplekbejw[3][3]+"|"+peoplekbejw[4][3]+"|0|"+upgradesxIGonzHv[0][3]+"|"+upgradesxIGonzHv[1][3]+"|"+upgradesxIGonzHv[2][3]+"|"+upgradesxIGonzHv[3][3]+"|"+upgradesxIGonzHv[4][3]+"|"+upgradesxIGonzHv[5][3]+"|"+upgradesxIGonzHv[6][3]+"|"+upgradesxIGonzHv[7][3]+"|"+upgradesxIGonzHv[8][3]+"|"+upgradesxIGonzHv[9][3]+"|"+upgradesxIGonzHv[10][3]+"|"+upgradesxIGonzHv[11][3]+"|"+upgradesxIGonzHv[12][3]+"|"+upgradesxIGonzHv[13][3]+"|"+upgradesxIGonzHv[14][3]+"|"+upgradesxIGonzHv[15][3]+"|"+upgradesxIGonzHv[16][3]+"|"+upgradesxIGonzHv[17][3]+"|"+upgradesxIGonzHv[18][3]+"|0|"+alltimeevCddIIacntEBFeJfa+"|"+alltimelrusImGcookedcimw+"|"+minsplayedGCAJ+"|"+fblikedDxbH+"|"+housesvIyo[1][4]+"|"+clicksdoneIampqse+"|"+qHJkBnqgaccompeIqrap[0][2]+"|"+qHJkBnqgaccompeIqrap[1][2]+"|"+qHJkBnqgaccompeIqrap[2][2]+"|"+qHJkBnqgaccompeIqrap[3][2]+"|"+qHJkBnqgaccompeIqrap[4][2]+"|"+qHJkBnqgaccompeIqrap[5][2]+"|"+qHJkBnqgaccompeIqrap[6][2]+"|"+qHJkBnqgaccompeIqrap[7][2]+"|"+qHJkBnqgaccompeIqrap[8][2]+"|"+qHJkBnqgaccompeIqrap[9][2]+"|"+qHJkBnqgaccompeIqrap[10][2]+"|"+qHJkBnqgaccompeIqrap[11][2]+"|"+qHJkBnqgaccompeIqrap[12][2]+"|"+qHJkBnqgaccompeIqrap[13][2]+"|"+qHJkBnqgaccompeIqrap[14][2]+"|"+qHJkBnqgaccompeIqrap[15][2]+"|"+qHJkBnqgaccompeIqrap[16][2]+"|"+qHJkBnqgaccompeIqrap[17][2]+"|"+qHJkBnqgaccompeIqrap[18][2]+"|"+qHJkBnqgaccompeIqrap[19][2]+"|"+qHJkBnqgaccompeIqrap[20][2]+"|"+qHJkBnqgaccompeIqrap[21][2]+"|"+qHJkBnqgaccompeIqrap[22][2]+"|"+qHJkBnqgaccompeIqrap[23][2]+"|"+housesvIyo[13][1]+"|"+housesvIyo[13][3]+"|"+housesvIyo[14][1]+"|"+housesvIyo[14][3]+"|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|"+sacced+"|"+comboEwtnikvI+"|"+cfed+"|"+time1970c+"|"+joelockyhkBuydB+""));}
+function importgame(){var importg =prompt('请输入导出的数据','');if(importg !="MjQxOTI1OTIwMTEzODIyMTg2NjY1fEFub258NHwxMjc1ODU0NjM1OTk4NDAwLjJ8NTQ5MDUxNDcyMTk5NDYuNXwxLDIsMTIsMTEsOXw5ODgyOTk5OTk5OTl8OTk5OTk5OTk5OTk5fDk5OTk5OTk5OTk5OXwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwxfDJ8MHwwfDF8MXwxfDF8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDF8MXwxfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDE2MzI5NTQ2NTQ2NzExMjl8MTA5NDI2MjE2MDExNDkzLjV8MTN8MHwxMDAwfDI2MnwwfDB8MXwwfDB8MHwxfDF8MXwxfDB8MXwxfDB8MHwwfDF8MXwwfDB8MXwwfDF8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDExN3wxMzgyMjIzNjYzMzQ0fDA=" &&importg !="MjQxOTI1OTIwMTEzODIyMTg2NjY1fEFub258NHw5NDc2MTk5OTk5OTkwNjh8MzUwNTk5OTk5OTk5NjMuOTd8MSwyfDk5OTk5OTk5OTk5OXw5OTk5OTk5OTk5OTl8OTk5OTk5OTk5OTk5fDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MXwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8OTQ2NjIwMDE4NjcxNzYzfDcwMTIwMDAwNjkxNTQxLjk0fDEyfDB8MTAwMHwyNjJ8MHwwfDF8MHwwfDB8MXwxfDF8MXwwfDB8MXwwfDB8MHwxfDF8MHwwfDF8MHwxfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDB8MHwwfDEzODIyMTk3NTIxNzh8MA=="){loadgame(b64_to_utf8(importg),1);logimport();}
+}
+function savetoserver(){if(qHJkBnqgaccompeIqrap[2][2] >0){var xmlhttp;if (window.XMLHttpRequest)
+{xmlhttp=new XMLHttpRequest();}
+else
+{xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");}
+xmlhttp.onreadystatechange=function()
+{}
+xmlhttp.open("GET","serversave.php?ip=183.129.163.62&uid="+UID+"&sg="+utf8_to_b64(""+UID+"|"+UNAME+"|"+version+"|"+evCddIIacntEBFeJfa+"|"+lrusImGcookedcimw+"|"+houseorder+"|"+housesvIyo[1][3]+"|"+housesvIyo[2][1]+"|"+housesvIyo[2][3]+"|"+housesvIyo[3][1]+"|"+housesvIyo[3][3]+"|"+housesvIyo[4][1]+"|"+housesvIyo[4][3]+"|"+housesvIyo[5][1]+"|"+housesvIyo[5][3]+"|"+housesvIyo[6][1]+"|"+housesvIyo[6][3]+"|"+housesvIyo[7][1]+"|"+housesvIyo[7][3]+"|"+housesvIyo[8][1]+"|"+housesvIyo[8][3]+"|"+housesvIyo[9][1]+"|"+housesvIyo[9][3]+"|"+housesvIyo[10][1]+"|"+housesvIyo[10][3]+"|"+housesvIyo[11][1]+"|"+housesvIyo[11][3]+"|"+housesvIyo[12][1]+"|"+housesvIyo[12][3]+"|"+peoplekbejw[0][3]+"|"+peoplekbejw[1][3]+"|"+peoplekbejw[2][3]+"|"+peoplekbejw[3][3]+"|"+peoplekbejw[4][3]+"|0|"+upgradesxIGonzHv[0][3]+"|"+upgradesxIGonzHv[1][3]+"|"+upgradesxIGonzHv[2][3]+"|"+upgradesxIGonzHv[3][3]+"|"+upgradesxIGonzHv[4][3]+"|"+upgradesxIGonzHv[5][3]+"|"+upgradesxIGonzHv[6][3]+"|"+upgradesxIGonzHv[7][3]+"|"+upgradesxIGonzHv[8][3]+"|"+upgradesxIGonzHv[9][3]+"|"+upgradesxIGonzHv[10][3]+"|"+upgradesxIGonzHv[11][3]+"|"+upgradesxIGonzHv[12][3]+"|"+upgradesxIGonzHv[13][3]+"|"+upgradesxIGonzHv[14][3]+"|"+upgradesxIGonzHv[15][3]+"|"+upgradesxIGonzHv[16][3]+"|"+upgradesxIGonzHv[17][3]+"|"+upgradesxIGonzHv[18][3]+"|0|"+alltimeevCddIIacntEBFeJfa+"|"+alltimelrusImGcookedcimw+"|"+minsplayedGCAJ+"|"+fblikedDxbH+"|"+housesvIyo[1][4]+"|"+clicksdoneIampqse+"|"+qHJkBnqgaccompeIqrap[0][2]+"|"+qHJkBnqgaccompeIqrap[1][2]+"|"+qHJkBnqgaccompeIqrap[2][2]+"|"+qHJkBnqgaccompeIqrap[3][2]+"|"+qHJkBnqgaccompeIqrap[4][2]+"|"+qHJkBnqgaccompeIqrap[5][2]+"|"+qHJkBnqgaccompeIqrap[6][2]+"|"+qHJkBnqgaccompeIqrap[7][2]+"|"+qHJkBnqgaccompeIqrap[8][2]+"|"+qHJkBnqgaccompeIqrap[9][2]+"|"+qHJkBnqgaccompeIqrap[10][2]+"|"+qHJkBnqgaccompeIqrap[11][2]+"|"+qHJkBnqgaccompeIqrap[12][2]+"|"+qHJkBnqgaccompeIqrap[13][2]+"|"+qHJkBnqgaccompeIqrap[14][2]+"|"+qHJkBnqgaccompeIqrap[15][2]+"|"+qHJkBnqgaccompeIqrap[16][2]+"|"+qHJkBnqgaccompeIqrap[17][2]+"|"+qHJkBnqgaccompeIqrap[18][2]+"|"+qHJkBnqgaccompeIqrap[19][2]+"|"+qHJkBnqgaccompeIqrap[20][2]+"|"+qHJkBnqgaccompeIqrap[21][2]+"|"+qHJkBnqgaccompeIqrap[22][2]+"|"+qHJkBnqgaccompeIqrap[23][2]+"|"+housesvIyo[13][1]+"|"+housesvIyo[13][3]+"|"+housesvIyo[14][1]+"|"+housesvIyo[14][3]+"|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|"+comboEwtnikvI+"|"+cfed+"|"+time1970c+"|"+joelockyhkBuydB+"")+"",true);xmlhttp.send();savetext();}
+}
+function logimport(){if(qHJkBnqgaccompeIqrap[2][2] >0){var xmlhttp;if (window.XMLHttpRequest)
+{xmlhttp=new XMLHttpRequest();}
+else
+{xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");}
+xmlhttp.onreadystatechange=function()
+{}
+xmlhttp.open("GET","logimport.php?ip=183.129.163.62&uid="+UID+"",true);xmlhttp.send();}
+}
+window.onbeforeunload =function(){if(qHJkBnqgaccompeIqrap[2][2] >0){savetoserver();return '在离开前请注意导出存档数据.\n存档数据导出在页面左下角';}else{return '在离开前请注意导出存档数据\n存档数据导出在页面左下角';}
+}
+window.onload=function(){loadgamec();modsgGAbHdez();getpurityJFkInrc();};document.onmousemove =function(){afk =2;}
+var before =new Date();var interval =100;setInterval(function() {now =new Date();var elapsedTime =(now.getTime() - before.getTime());if(elapsedTime >1000000){elapsedTime =1000000;}
+if(elapsedTime >interval){for(var l=0;l<Math.floor(elapsedTime/interval);l++){makejgvtCEnl();}
+} else {makejgvtCEnl();}
+before =new Date();},interval);setInterval(function(){animate();statsanim();loadloader();},100);setInterval(function(){checkachieve();powerupdmJmCsE();joeshowldAkFi();},1000);setInterval(function(){modsgGAbHdez();getpurityJFkInrc();whatsay();},3000);setInterval(function(){if(lstats ==1){loadstats();}},5000);setInterval(function(){bankerofferqHJkBnqg();},180000);setInterval(function(){savegame();},60000);setInterval(function(){savegamebu();if(qHJkBnqgaccompeIqrap[2][2] >0){savetoserver();}},1805000);</script>
+<noscript>
+<img class="statcounter" src="http://c.statcounter.com/9284668/0/5cb7d37c/1/" alt="web analytics">
+</noscript>
+<script src="pwa.js"></script>
+</body>
+</html>
