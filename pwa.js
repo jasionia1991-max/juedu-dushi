@@ -36,4 +36,18 @@
 
   // 3) Avoid accidental iOS pinch-zoom gestures while tapping the flask quickly
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+
+  // 4) More reliable saves on iOS: the original game auto-saves every 60s only.
+  //    Also save when the app goes to background / is closed, and every 20s.
+  function safeSave() {
+    try {
+      if (typeof window.savegame === 'function') { window.savegame(9); }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') safeSave();
+  });
+  window.addEventListener('pagehide', safeSave);
+  window.addEventListener('blur', safeSave);
+  window.setInterval(safeSave, 20000);
 })();
