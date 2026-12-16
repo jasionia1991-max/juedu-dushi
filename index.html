@@ -43,8 +43,18 @@
   #iosInstallHintClose { flex: 0 0 auto; border: 0; border-radius: 10px; background: #7b3ca6; color: #fff; font-size: 19px; padding: 7px 16px; font-weight: 700; letter-spacing: 1px; }
   @media (orientation: portrait) { #iosInstallHint { display: none !important; } }
 </style>
+<style id="jmds-loading-style">
+  #jmdsLoading { position: fixed; inset: 0; z-index: 2147483640; background: #0d0d12; color: #eee;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  #jmdsLoading img { width: 170px; height: 170px; margin-bottom: 26px; animation: jmdsPulse 1.5s ease-in-out infinite; }
+  #jmdsLoading .jmds-t { font-size: 58px; font-weight: 800; letter-spacing: 8px; }
+  #jmdsLoading .jmds-s { font-size: 30px; color: #c9b7dd; margin-top: 16px; letter-spacing: 4px; }
+  @keyframes jmdsPulse { 0%, 100% { transform: scale(0.92); opacity: .75; } 50% { transform: scale(1); opacity: 1; } }
+</style>
 </head>
 <body id="bdy">
+<div id="jmdsLoading"><img src="meth0.png" alt=""><div class="jmds-t">绝命毒师</div><div class="jmds-s">加载中…</div></div>
 <div id="rotateOverlay" aria-hidden="true">
   <div class="rot-icon">📱</div>
   <div class="rot-title">请把手机横过来</div>
@@ -886,6 +896,17 @@ before =new Date();},interval);setInterval(function(){animate();statsanim();load
   window.addEventListener('resize', function () { setTimeout(checkOrientation, 120); });
 })();
 
+</script>
+<script>
+(function () {
+  function hideLoading() {
+    var el = document.getElementById('jmdsLoading');
+    if (el) { el.style.display = 'none'; }
+  }
+  if (document.readyState === 'complete') { setTimeout(hideLoading, 80); }
+  else { window.addEventListener('load', function () { setTimeout(hideLoading, 80); }); }
+  setTimeout(hideLoading, 12000); // failsafe
+})();
 </script>
 </body>
 </html>
