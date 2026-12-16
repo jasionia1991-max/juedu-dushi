@@ -1,5 +1,5 @@
 /* 绝命毒师 · Dr. Meth — offline cache service worker (generated) */
-const CACHE = 'jmds-pwa-v3';
+const CACHE = 'jmds-pwa-v5';
 const ASSETS = [
   './7.ttf',
   './README.md',
@@ -166,7 +166,6 @@ const ASSETS = [
   './purifyii.png',
   './purifyiii.png',
   './purity.png',
-  './pwa.js',
   './quote0.png',
   './quote1.png',
   './quote10.png',

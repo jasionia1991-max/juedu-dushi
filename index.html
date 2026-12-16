@@ -48,7 +48,7 @@
 <div id="rotateOverlay" aria-hidden="true">
   <div class="rot-icon">📱</div>
   <div class="rot-title">请把手机横过来</div>
-  <div class="rot-sub">横屏游玩《绝命毒师》效果更好</div>
+  <div class="rot-sub">请把手机横过来，横屏后会自动适配屏幕</div>
 </div>
 <div id="iosInstallHint">
   <div class="hint-text"><b>装到手机桌面：</b>点 Safari 下方「分享」→「添加到主屏幕」</div>
@@ -784,6 +784,108 @@ before =new Date();},interval);setInterval(function(){animate();statsanim();load
 <noscript>
 <img class="statcounter" src="http://c.statcounter.com/9284668/0/5cb7d37c/1/" alt="web analytics">
 </noscript>
-<script src="pwa.js"></script>
+<!-- pwa inline helper (kept inline so service-worker upgrades take effect immediately) -->
+<script id="pwa-inline">
+/* 绝命毒师 · Dr. Meth — iOS PWA helpers */
+(function () {
+  'use strict';
+
+  // 0) If we just reloaded because of an orientation change, don't replay the intro
+  //    (the game state itself is restored from the saved cookie).
+  try {
+    if (window.sessionStorage.getItem('jmds-skip-intro') === '1') {
+      window.sessionStorage.removeItem('jmds-skip-intro');
+      var msg0 = document.getElementById('MESSAGED');
+      if (msg0) { msg0.style.zIndex = -1; msg0.style.display = 'none'; }
+    }
+  } catch (e) {}
+
+  // 1) Service worker (offline cache)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('[PWA] service worker registration failed:', err);
+      });
+    });
+  }
+
+  // 2) One-time "Add to Home Screen" hint for iOS Safari (not standalone)
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var hint = document.getElementById('iosInstallHint');
+  if (hint && isIOS && !standalone) {
+    var dismissed = false;
+    try { dismissed = window.sessionStorage.getItem('jmds-hint-dismissed') === '1'; } catch (e) {}
+    if (!dismissed) {
+      hint.classList.add('show');
+      var hideTimer = setTimeout(function () { hint.classList.remove('show'); }, 18000);
+      var closeBtn = document.getElementById('iosInstallHintClose');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          hint.classList.remove('show');
+          clearTimeout(hideTimer);
+          try { window.sessionStorage.setItem('jmds-hint-dismissed', '1'); } catch (e) {}
+        });
+      }
+    }
+  }
+
+  // 3) Avoid accidental iOS pinch-zoom gestures while tapping the flask quickly
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+
+  // 4) More reliable saves on iOS: the original game auto-saves every 60s only.
+  //    Also save when the app goes to background / is closed, and every 20s.
+  function safeSave() {
+    try {
+      if (typeof window.savegame === 'function') { window.savegame(9); }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') safeSave();
+  });
+  window.addEventListener('pagehide', safeSave);
+  window.addEventListener('blur', safeSave);
+  window.setInterval(safeSave, 20000);
+
+  // 5) Orientation changes.
+  //    The 2014 game measures every canvas only ONCE on load. If an iPhone is rotated
+  //    after the page has loaded, the CSS layout changes but the canvas bitmaps keep
+  //    their old portrait geometry (the beaker/cash icons get squashed into ellipses).
+  //    So: when the orientation flips, save and reload once — the game then measures
+  //    itself fresh in landscape. (State is restored from the saved cookie.)
+  var mqPortrait = window.matchMedia ? window.matchMedia('(orientation: portrait)') : null;
+  var lastPortrait = mqPortrait ? mqPortrait.matches : (window.innerHeight > window.innerWidth);
+  var reloadTimer = null;
+
+  function reloadForOrientation() {
+    safeSave();
+    try {
+      var m = document.getElementById('MESSAGED');
+      var introWasDismissed = !m || m.style.display === 'none' || window.getComputedStyle(m).display === 'none';
+      if (introWasDismissed) window.sessionStorage.setItem('jmds-skip-intro', '1');
+    } catch (e) {}
+    if (reloadTimer) clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(function () { window.location.reload(); }, 400);
+  }
+
+  function checkOrientation() {
+    if (!mqPortrait) return;
+    var nowPortrait = mqPortrait.matches;
+    if (nowPortrait !== lastPortrait) {
+      lastPortrait = nowPortrait;
+      reloadForOrientation();
+    }
+  }
+
+  window.addEventListener('orientationchange', function () { setTimeout(checkOrientation, 300); });
+  if (mqPortrait) {
+    try { mqPortrait.addEventListener('change', checkOrientation); } catch (e) {}
+  }
+  window.addEventListener('resize', function () { setTimeout(checkOrientation, 120); });
+})();
+
+</script>
 </body>
 </html>
